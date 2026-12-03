@@ -198,3 +198,12 @@
     text-shadow: 0 0 40px rgb(57 255 20 / 0.35);
   }
 }
+
+/* Unlayered safety net: keeps the page background and text colour correct even if
+   an embedding viewer or browser extension injects its own base styles. */
+html,
+html body {
+  background-color: var(--bg) !important;
+  color: var(--fg);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
