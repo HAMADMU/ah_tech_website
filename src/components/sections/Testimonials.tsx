@@ -72,7 +72,7 @@ export function Testimonials() {
                     aria-selected={i === index}
                     aria-label={`Testimonial ${i + 1}`}
                     onClick={() => setIndex(i)}
-                    className="flex h-6 items-center px-0.5"
+                    className="flex h-11 items-center px-1"
                   >
                     <span className={cn("block h-1.5 rounded-full transition-all duration-500", i === index ? "w-10 bg-green" : "w-4 bg-line-strong hover:bg-subtle")} />
                   </button>

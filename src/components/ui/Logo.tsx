@@ -46,7 +46,7 @@ export function LogoWordmark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex items-center gap-2.5 text-heading", className)} aria-label={`${site.name} home`}>
+    <Link href="/" className={cn("group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-heading", className)} aria-label={`${site.name} home`}>
       <LogoMark className="size-8 transition-transform duration-700 ease-out-expo group-hover:rotate-90" />
       <LogoWordmark className="text-[22px]" />
     </Link>

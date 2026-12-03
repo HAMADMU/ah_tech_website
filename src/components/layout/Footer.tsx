@@ -12,8 +12,8 @@ export function Footer() {
         mono
         className="pointer-events-none absolute -right-64 -bottom-72 hidden size-[30rem] text-heading opacity-[0.03] lg:block"
       />
-      <div className="container-x relative grid gap-14 py-20 md:grid-cols-12">
-        <div className="md:col-span-5">
+      <div className="container-x relative grid gap-14 py-20 lg:grid-cols-12">
+        <div className="lg:col-span-5">
           <Logo />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">{site.description}</p>
           <a
@@ -27,7 +27,7 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
           <FooterCol title="Studio">
             <FooterLink href="/">Home</FooterLink>
             {nav.map((n) => (
@@ -89,7 +89,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
   return (
     <div>
       <h2 className="eyebrow font-mono">{title}</h2>
-      <ul className="mt-6 space-y-3.5">{children}</ul>
+      <ul className="mt-5 space-y-1.5 break-words">{children}</ul>
     </div>
   );
 }
@@ -97,7 +97,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-heading">
+      <Link href={href} className="group inline-flex min-h-9 items-center gap-1.5 py-1 text-sm text-muted transition-colors hover:text-heading">
         <span className="h-px w-0 bg-green transition-all duration-300 group-hover:w-3" aria-hidden />
         {children}
       </Link>

@@ -44,7 +44,7 @@ export function Header() {
         <div className="container-x flex h-[72px] items-center justify-between gap-4 md:h-20">
           <Logo />
 
-          <nav aria-label="Main" className="hidden md:block">
+          <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1 rounded-full border border-line bg-surface/70 p-1.5 shadow-[var(--shadow)] backdrop-blur">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -79,7 +79,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface text-heading md:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface text-heading lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -98,7 +98,7 @@ export function Header() {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-bg md:hidden"
+            className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-bg md:top-20 lg:hidden"
           >
             <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,transparent,#000)]" />
             <nav aria-label="Mobile" className="container-x relative flex h-full flex-col pt-6 pb-10">
