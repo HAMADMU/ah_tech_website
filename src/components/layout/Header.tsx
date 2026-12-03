@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -22,7 +23,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on navigation and lock body scroll while open.
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -37,52 +37,54 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "transition-[background-color,border-color,backdrop-filter] duration-500",
-          scrolled || open ? "border-b border-line bg-ink/75 backdrop-blur-xl" : "border-b border-transparent",
+          "border-b transition-[background-color,border-color,backdrop-filter] duration-500",
+          scrolled || open ? "border-line bg-bg/80 backdrop-blur-xl backdrop-saturate-150" : "border-transparent",
         )}
       >
-        <div className="container-x flex h-16 items-center justify-between md:h-[72px]">
+        <div className="container-x flex h-[72px] items-center justify-between gap-4 md:h-20">
           <Logo />
 
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-1 rounded-full border border-line bg-white/[0.02] p-1">
+            <ul className="flex items-center gap-1 rounded-full border border-line bg-surface/70 p-1.5 shadow-[var(--shadow)] backdrop-blur">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "relative block rounded-full px-4 py-1.5 text-sm transition-colors",
-                      isActive(item.href) ? "text-fg" : "text-muted hover:text-fg",
+                      "relative block rounded-full px-4 py-2 text-[14px] font-medium transition-colors",
+                      isActive(item.href) ? "text-white" : "text-muted hover:text-heading",
                     )}
                   >
                     {isActive(item.href) && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
+                        className="absolute inset-0 -z-10 rounded-full bg-navy"
                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                       />
                     )}
                     {item.label}
+                    {isActive(item.href) && <span className="ml-1.5 inline-block size-1.5 rounded-full bg-green align-middle" aria-hidden />}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <ButtonLink href="/contact" className="hidden sm:inline-flex">
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+            <ButtonLink href="/contact" className="max-sm:hidden">
               Start a project
             </ButtonLink>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg md:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface text-heading md:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {open ? <X className="size-5" strokeWidth={2.25} /> : <Menu className="size-5" strokeWidth={2.25} />}
             </button>
           </div>
         </div>
@@ -92,28 +94,34 @@ export function Header() {
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-ink md:hidden"
+            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-bg md:hidden"
           >
-            <nav aria-label="Mobile" className="container-x flex h-full flex-col pt-8 pb-10">
-              <ul className="space-y-1">
+            <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,transparent,#000)]" />
+            <nav aria-label="Mobile" className="container-x relative flex h-full flex-col pt-6 pb-10">
+              <ul>
                 {[{ label: "Home", href: "/" }, ...nav].map((item, i) => (
                   <motion.li
                     key={item.href}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <Link
                       href={item.href}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className="flex items-center justify-between border-b border-line py-4 text-3xl font-semibold tracking-tight"
+                      className="group flex items-center justify-between border-b border-line py-5 font-display text-4xl font-bold tracking-tight text-heading"
                     >
-                      {item.label}
-                      <ArrowUpRight className="size-6 text-subtle" aria-hidden />
+                      <span className="flex items-center gap-3">
+                        <span className="font-mono text-xs font-medium text-subtle">0{i + 1}</span>
+                        {item.label}
+                      </span>
+                      <span className="flex size-10 items-center justify-center rounded-full bg-navy text-green transition-transform group-hover:rotate-45">
+                        <ArrowUpRight className="size-5" strokeWidth={2.25} aria-hidden />
+                      </span>
                     </Link>
                   </motion.li>
                 ))}
@@ -122,9 +130,9 @@ export function Header() {
                 <ButtonLink href="/contact" size="lg" className="w-full">
                   Start a project
                 </ButtonLink>
-                <a href={`mailto:${site.email}`} className="block text-center text-sm text-muted">
-                  {site.email}
-                </a>
+                <p className="flex items-center justify-center gap-2 text-sm text-muted">
+                  <Mail className="size-4 text-accent" aria-hidden /> {site.email}
+                </p>
               </div>
             </nav>
           </motion.div>

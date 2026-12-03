@@ -1,15 +1,16 @@
 import { CalendarCheck, Clock, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { Accent } from "@/components/ui/SectionHeading";
+import { LogoMark } from "@/components/ui/Logo";
 import { site } from "@/lib/site";
 
 type Props = { title?: React.ReactNode; description?: string };
 
+/** Closing call to action: a navy panel in both themes, so it always stands out. */
 export function CTA({
   title = (
     <>
-      Ready to grow your business <Accent>online</Accent>?
+      Ready to grow your business <span className="text-green">online?</span>
     </>
   ),
   description = "Tell us about your project and we'll come back with ideas, a clear plan and a fixed quote. No pressure, no jargon.",
@@ -17,35 +18,33 @@ export function CTA({
   return (
     <section className="py-16 md:py-24" aria-labelledby="cta-heading">
       <div className="container-x">
-        <Reveal className="noise relative isolate overflow-hidden rounded-[28px] border border-line bg-ink-2 px-6 py-16 text-center sm:px-12 md:py-24">
-          <div aria-hidden className="absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_100%,#000,transparent)]" />
-            <div className="absolute -bottom-40 left-1/2 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,106,61,0.35),transparent)] blur-2xl" />
+        <Reveal className="relative isolate overflow-hidden rounded-[32px] bg-navy px-6 py-20 text-white sm:px-14 md:py-28">
+          <div aria-hidden className="bg-dots absolute inset-0 -z-10 opacity-70 [--dot:rgb(255_255_255/0.1)] [mask-image:radial-gradient(ellipse_70%_80%_at_100%_100%,#000,transparent)]" />
+          <div aria-hidden className="absolute -right-32 -bottom-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(57_255_20/0.28),transparent)] blur-2xl" />
+          <LogoMark className="pointer-events-none absolute top-1/2 right-[6%] -z-10 hidden size-72 -translate-y-1/2 text-white/[0.08] lg:block" />
+          <div className="max-w-3xl">
+            <h2 id="cta-heading" className="font-display text-h2 font-bold text-balance text-white">
+              {title}
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-[1.7] text-white/70">{description}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <ButtonLink href="/contact" size="lg" className="w-full sm:w-auto">
+                Book a free consultation
+              </ButtonLink>
+              <span className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/15 px-6 text-[15px] font-medium text-white/85">
+                <Mail className="size-[18px] text-green" strokeWidth={2.25} aria-hidden />
+                {site.email}
+              </span>
+            </div>
+            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-white/70">
+              <li className="flex items-center gap-2">
+                <CalendarCheck className="size-[18px] text-green" strokeWidth={2.25} aria-hidden /> Free 30-minute discovery call
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="size-[18px] text-green" strokeWidth={2.25} aria-hidden /> Reply {site.responseTime}
+              </li>
+            </ul>
           </div>
-          <h2 id="cta-heading" className="mx-auto max-w-3xl text-h2 font-semibold text-balance">
-            {title}
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">{description}</p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/contact" size="lg" className="w-full sm:w-auto">
-              Book a free consultation
-            </ButtonLink>
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] text-muted transition-colors hover:text-fg sm:w-auto"
-            >
-              <Mail className="size-4" aria-hidden />
-              {site.email}
-            </a>
-          </div>
-          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-subtle">
-            <li className="flex items-center gap-2">
-              <CalendarCheck className="size-4" aria-hidden /> Free 30-minute discovery call
-            </li>
-            <li className="flex items-center gap-2">
-              <Clock className="size-4" aria-hidden /> Reply {site.responseTime}
-            </li>
-          </ul>
         </Reveal>
       </div>
     </section>

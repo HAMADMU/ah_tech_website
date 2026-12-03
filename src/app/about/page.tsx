@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Eye, Lightbulb, Ruler, Sprout } from "lucide-react";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { Accent, SectionHeading } from "@/components/ui/SectionHeading";
+import { Accent, Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { LogoMark } from "@/components/ui/Logo";
 import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
@@ -32,17 +33,19 @@ export default function AboutPage() {
         description={`${site.name} was founded on a simple belief: every ambitious business deserves a website as good as the ones big brands pay fortunes for.`}
       />
 
-      <section className="pb-24 md:pb-32" aria-labelledby="story-heading">
+      <section className="pb-28 md:pb-40" aria-labelledby="story-heading">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow lg:sticky lg:top-32" id="story-heading">
-              <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-              Our story
-            </p>
+            <div className="lg:sticky lg:top-32">
+              <Eyebrow>
+                <span id="story-heading">Our story</span>
+              </Eyebrow>
+              <LogoMark className="mt-10 hidden size-40 text-heading lg:block" />
+            </div>
           </div>
-          <div className="space-y-8 text-lg leading-relaxed text-muted md:text-xl lg:col-span-8">
+          <div className="space-y-8 text-lg leading-[1.75] text-muted md:text-xl lg:col-span-8">
             <Reveal>
-              <p className="text-2xl leading-snug font-medium tracking-tight text-fg md:text-3xl">
+              <p className="font-display text-3xl leading-[1.15] font-bold tracking-[-0.03em] text-heading md:text-[42px]">
                 We kept seeing the same thing: brilliant businesses held back by websites that didn&apos;t do them justice.
               </p>
             </Reveal>
@@ -55,9 +58,9 @@ export default function AboutPage() {
             </Reveal>
             <Reveal>
               <p>
-                So we started {site.name}. A design-led partner combined with an engineering-led partner, working directly
-                with every client. No middlemen, no templates, no shortcuts. Just thoughtful strategy, beautiful design and
-                rock-solid code, delivered by the people who actually make it.
+                So we started {site.name}. A design-led partner combined with an engineering-led partner, working directly with
+                every client. No middlemen, no templates, no shortcuts. Just thoughtful strategy, beautiful design and rock-solid
+                code, delivered by the people who actually make it.
               </p>
             </Reveal>
             <Reveal>
@@ -70,34 +73,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-ink-2 py-24 md:py-32" aria-labelledby="founders-heading">
+      <section className="bg-bg-2 py-28 md:py-40" aria-labelledby="founders-heading">
         <div className="container-x">
           <SectionHeading eyebrow="The founders" title={<span id="founders-heading">The people behind every pixel.</span>} />
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
+          <div className="mt-16 grid gap-12 md:grid-cols-2">
             {site.founders.map((f, i) => (
               <Reveal key={f.name} delay={i * 0.1}>
                 <article className="group">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-ink">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-navy">
+                    <div aria-hidden className="bg-dots absolute inset-0 opacity-80 [--dot:rgb(255_255_255/0.12)] transition-transform duration-1000 ease-out-expo group-hover:scale-110" />
                     <div
                       aria-hidden
-                      className="absolute inset-0 transition-transform duration-1000 ease-out-expo group-hover:scale-105"
+                      className="absolute inset-0"
                       style={{
                         background:
                           i === 0
-                            ? "radial-gradient(circle at 30% 30%, rgba(255,106,61,0.45), transparent 60%), radial-gradient(circle at 80% 80%, rgba(124,140,255,0.25), transparent 55%)"
-                            : "radial-gradient(circle at 70% 30%, rgba(124,140,255,0.4), transparent 60%), radial-gradient(circle at 20% 80%, rgba(255,106,61,0.25), transparent 55%)",
+                            ? "radial-gradient(circle at 25% 25%, rgba(57,255,20,0.22), transparent 55%)"
+                            : "radial-gradient(circle at 75% 25%, rgba(57,255,20,0.22), transparent 55%)",
                       }}
                     />
-                    <span aria-hidden className="absolute inset-0 flex items-center justify-center font-serif text-[9rem] leading-none text-white/85 italic md:text-[12rem]">
+                    <span aria-hidden className="absolute inset-0 flex items-center justify-center font-brand text-[8rem] leading-none text-white md:text-[10rem]">
                       {f.initials}
+                      <span className="text-green">.</span>
                     </span>
-                    <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/40 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-white/70 uppercase backdrop-blur">
+                    <span className="absolute bottom-5 left-5 rounded-full bg-black/40 px-3 py-1.5 font-mono text-[10px] font-medium tracking-[0.14em] text-white uppercase backdrop-blur">
                       Photo placeholder
                     </span>
                   </div>
-                  <h3 className="mt-6 text-2xl font-semibold tracking-tight">{f.name}</h3>
-                  <p className="mt-1 text-sm text-accent-soft">{f.role}</p>
-                  <p className="mt-4 max-w-md leading-relaxed text-muted">{f.bio}</p>
+                  <h3 className="mt-7 text-3xl font-bold tracking-[-0.03em]">{f.name}</h3>
+                  <p className="mt-2 text-sm font-semibold text-accent">{f.role}</p>
+                  <p className="mt-4 max-w-md leading-[1.7] text-muted">{f.bio}</p>
                 </article>
               </Reveal>
             ))}
@@ -105,7 +110,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32" aria-labelledby="values-heading">
+      <section className="py-28 md:py-40" aria-labelledby="values-heading">
         <div className="container-x">
           <SectionHeading
             eyebrow="What we stand for"
@@ -115,19 +120,29 @@ export default function AboutPage() {
               </span>
             }
           />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
+          <ul className="mt-16 grid gap-x-16 gap-y-14 sm:grid-cols-2">
             {values.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={(i % 2) * 0.08} className="bg-ink p-8 md:p-10">
-                <v.icon className="size-6 text-accent" aria-hidden />
-                <h3 className="mt-6 text-xl font-semibold tracking-tight">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{v.text}</p>
+              <Reveal as="li" key={v.title} delay={(i % 2) * 0.08} className="group flex gap-6 border-t border-line pt-10">
+                <span className="icon-tile size-16">
+                  <v.icon className="size-8" strokeWidth={1.75} aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-2xl font-bold tracking-[-0.03em]">{v.title}</h3>
+                  <p className="mt-3 leading-[1.7] text-muted">{v.text}</p>
+                </div>
               </Reveal>
             ))}
           </ul>
         </div>
       </section>
 
-      <CTA title={<>Let&apos;s build something <Accent>remarkable</Accent> together.</>} />
+      <CTA
+        title={
+          <>
+            Let&apos;s build something <span className="text-green">remarkable</span> together.
+          </>
+        }
+      />
     </>
   );
 }

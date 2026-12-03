@@ -12,7 +12,7 @@ export function FAQ() {
   const baseId = useId();
 
   return (
-    <section className="py-24 md:py-32" aria-labelledby="faq-heading">
+    <section className="border-t border-line py-28 md:py-36" aria-labelledby="faq-heading">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading eyebrow="FAQ" title={<span id="faq-heading">Questions, answered.</span>} description="Anything else? Just ask. We reply within one working day." />
@@ -31,10 +31,17 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium tracking-tight transition-colors hover:text-white sm:text-xl"
+                    className="group flex w-full items-center justify-between gap-6 py-7 text-left font-display text-xl font-semibold tracking-[-0.02em] text-heading transition-colors hover:text-accent sm:text-2xl"
                   >
                     {f.q}
-                    <Plus className={cn("size-5 shrink-0 text-muted transition-transform duration-500 ease-out-expo", isOpen && "rotate-45 text-fg")} aria-hidden />
+                    <span
+                      className={cn(
+                        "flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo",
+                        isOpen ? "rotate-45 border-green bg-green text-green-ink" : "border-line-strong text-heading group-hover:border-green",
+                      )}
+                    >
+                      <Plus className="size-5" strokeWidth={2.25} aria-hidden />
+                    </span>
                   </button>
                 </h3>
                 <AnimatePresence initial={false}>
@@ -49,7 +56,7 @@ export function FAQ() {
                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-6 leading-relaxed text-muted">{f.a}</p>
+                      <p className="max-w-2xl pb-8 text-[17px] leading-[1.7] text-muted">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

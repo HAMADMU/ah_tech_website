@@ -12,9 +12,9 @@ export function ProjectVisual({ project, className }: { project: Project; classN
     <div
       aria-hidden
       className={cn("relative isolate overflow-hidden", className)}
-      style={{ background: `radial-gradient(120% 80% at 50% 0%, ${p.accent}33, transparent 60%), #0e0e11` }}
+      style={{ background: `radial-gradient(120% 80% at 50% 0%, ${p.accent}40, transparent 60%), var(--surface-2)` }}
     >
-      <div className="absolute inset-x-[7%] top-[12%] bottom-0 overflow-hidden rounded-t-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10 transition-transform duration-700 ease-out-expo group-hover:-translate-y-2">
+      <div className="absolute inset-x-[7%] top-[12%] bottom-0 overflow-hidden rounded-t-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-[var(--line-strong)] transition-transform duration-700 ease-out-expo group-hover:-translate-y-2">
         <div className="flex items-center gap-1.5 bg-[#1b1b20] px-3 py-2">
           <span className="size-1.5 rounded-full bg-white/20" />
           <span className="size-1.5 rounded-full bg-white/20" />
@@ -22,7 +22,7 @@ export function ProjectVisual({ project, className }: { project: Project; classN
         </div>
         <div className="h-full" style={{ background: p.bg, color: p.fg }}>
           {project.layout === "editorial" && <Editorial project={project} />}
-          {project.layout === "store" && <Store project={project} />}
+          {project.layout === "corporate" && <Corporate project={project} />}
           {project.layout === "saas" && <Saas project={project} />}
           {project.layout === "listing" && <Listing project={project} />}
         </div>
@@ -44,7 +44,7 @@ function Nav({ project, dark }: { project: Project; dark?: boolean }) {
           className="rounded-full px-2.5 py-1 text-[clamp(7px,0.9vw,10px)] font-medium whitespace-nowrap"
           style={{ background: dark ? p.accent : p.fg, color: dark ? p.bg : p.bg }}
         >
-          {project.layout === "store" ? "Cart (2)" : project.layout === "editorial" ? "Book a table" : "Get started"}
+          {project.layout === "corporate" ? "Contact us" : project.layout === "editorial" ? "Book a table" : "Get started"}
         </span>
       </div>
     </div>
@@ -84,42 +84,34 @@ function Editorial({ project }: { project: Project }) {
   );
 }
 
-function Store({ project }: { project: Project }) {
+function Corporate({ project }: { project: Project }) {
   const { palette: p } = project;
-  const items = ["#2f6b3b", "#c9b48a", "#3c4a5c"];
   return (
     <div>
       <Nav project={project} />
-      <div className="px-[6%]">
-        <div className="flex items-end justify-between">
-          <p className="text-[clamp(16px,2.6vw,32px)] leading-none font-semibold tracking-tight">Built for the wild.</p>
-          <span className="hidden text-[clamp(7px,0.9vw,10px)] sm:block" style={{ color: p.muted }}>
-            Shop all →
-          </span>
-        </div>
-        <div className="mt-[4%] flex gap-1.5">
-          {["All", "Jackets", "Packs", "Boots"].map((c, i) => (
-            <span
-              key={c}
-              className="rounded-full px-2 py-0.5 text-[clamp(6px,0.8vw,9px)]"
-              style={{ background: i === 0 ? p.fg : p.surface, color: i === 0 ? p.bg : p.muted }}
-            >
-              {c}
-            </span>
-          ))}
-        </div>
-        <div className="mt-[4%] grid grid-cols-3 gap-[3%]">
-          {items.map((c, i) => (
-            <div key={i} className="rounded-lg p-[6%]" style={{ background: p.surface }}>
-              <div className="flex aspect-square items-center justify-center rounded-md" style={{ background: p.bg }}>
-                <div className="h-3/5 w-2/5 rounded-t-[40%] rounded-b-md" style={{ background: c }} />
+      <div className="grid grid-cols-[1.25fr_1fr] gap-[5%] px-[6%] pt-[2%]">
+        <div>
+          <p className="text-[clamp(7px,0.85vw,10px)] font-medium tracking-[0.2em] uppercase" style={{ color: p.muted }}>
+            Advisory · Strategy · Growth
+          </p>
+          <p className="mt-2 text-[clamp(18px,3vw,38px)] leading-[0.98] font-semibold tracking-tight">
+            Clarity for complex decisions.
+          </p>
+          <div className="mt-[6%] grid grid-cols-3 gap-[4%]">
+            {["Strategy", "Finance", "People"].map((t) => (
+              <div key={t} className="border-t pt-1.5 text-[clamp(6px,0.8vw,10px)] font-medium" style={{ borderColor: p.accent }}>
+                {t}
               </div>
-              <span className="mt-2 block h-1 w-3/4 rounded-full" style={{ background: p.fg, opacity: 0.7 }} />
-              <span className="mt-1 block text-[clamp(6px,0.8vw,9px)] font-semibold" style={{ color: p.accent }}>
-                £{[189, 145, 220][i]}
-              </span>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+        <div className="space-y-[6%]">
+          <div className="aspect-[4/3] rounded-lg" style={{ background: `linear-gradient(145deg, #2a3b5c, ${p.accent})` }} />
+          <div className="flex gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="aspect-square flex-1 rounded-full" style={{ background: i === 0 ? p.accent : `${p.muted}55` }} />
+            ))}
+          </div>
         </div>
       </div>
     </div>

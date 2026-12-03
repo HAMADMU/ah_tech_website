@@ -7,19 +7,18 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+  "group/btn relative inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform,border-color] duration-300 ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-fg text-ink shadow-[0_1px_0_0_rgba(255,255,255,0.4)_inset,0_8px_30px_-8px_rgba(255,255,255,0.35)] hover:bg-white hover:shadow-[0_1px_0_0_rgba(255,255,255,0.4)_inset,0_12px_40px_-8px_rgba(255,106,61,0.55)]",
-  secondary:
-    "bg-white/[0.04] text-fg ring-1 ring-inset ring-line-strong backdrop-blur hover:bg-white/[0.08]",
-  ghost: "text-fg hover:text-white",
+    "bg-green text-green-ink shadow-[0_0_0_0_rgba(57,255,20,0)] hover:shadow-[0_0_0_5px_var(--glow),0_14px_40px_-10px_rgba(57,255,20,0.7)] hover:-translate-y-0.5",
+  secondary: "border border-line-strong bg-surface text-heading hover:border-green hover:text-heading hover:-translate-y-0.5",
+  ghost: "text-heading hover:text-accent",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-10 px-5 text-sm",
-  lg: "h-12 px-6 text-[15px]",
+  md: "h-11 px-5 text-sm",
+  lg: "h-14 px-7 text-[15px]",
 };
 
 type Props = {
@@ -36,10 +35,15 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", a
     <Link href={href} className={cn(base, variants[variant], sizes[size], className)} {...rest}>
       <span>{children}</span>
       {arrow && (
-        <ArrowUpRight
+        <span
+          className={cn(
+            "flex items-center justify-center rounded-full transition-transform duration-300 ease-out-expo group-hover/btn:rotate-45",
+            variant === "primary" ? "size-6 bg-green-ink text-green" : "size-6 bg-navy text-green",
+          )}
           aria-hidden
-          className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
+        >
+          <ArrowUpRight className="size-3.5" strokeWidth={2.5} />
+        </span>
       )}
     </Link>
   );

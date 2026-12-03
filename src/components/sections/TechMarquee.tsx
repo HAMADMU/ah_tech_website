@@ -1,21 +1,21 @@
-import { techStack } from "@/lib/data";
+import { Asterisk } from "lucide-react";
+import { capabilities } from "@/lib/data";
 
-/** Infinite marquee of the technologies we build with (not client logos). */
+/** Navy band with a slow ticker of what we do. Acts as a section transition below the hero. */
 export function TechMarquee() {
-  const items = [...techStack, ...techStack];
+  const items = [...capabilities, ...capabilities];
   return (
-    <section aria-label="Technologies we build with" className="border-y border-line py-8">
-      <div className="container-x flex flex-col items-center gap-6 md:flex-row md:gap-10">
-        <p className="shrink-0 text-sm text-subtle md:max-w-[11rem]">Built on the modern web stack trusted by industry leaders</p>
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-          <ul className="flex w-max animate-marquee gap-12 hover:[animation-play-state:paused]">
-            {items.map((t, i) => (
-              <li key={i} aria-hidden={i >= techStack.length} className="text-lg font-semibold tracking-tight whitespace-nowrap text-white/35">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section aria-label="What we build" className="relative overflow-hidden bg-navy py-7 text-white md:py-9">
+      <div aria-hidden className="bg-dots absolute inset-0 opacity-30 [--dot:rgb(255_255_255/0.12)]" />
+      <div className="relative [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <ul className="flex w-max animate-marquee items-center gap-10 hover:[animation-play-state:paused] md:gap-14">
+          {items.map((t, i) => (
+            <li key={i} aria-hidden={i >= capabilities.length} className="flex items-center gap-10 md:gap-14">
+              <span className="font-display text-3xl font-bold tracking-[-0.04em] whitespace-nowrap md:text-5xl">{t}</span>
+              <Asterisk className="size-8 text-green md:size-10" strokeWidth={2.5} aria-hidden />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

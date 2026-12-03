@@ -24,7 +24,7 @@ Requires Node.js 20.9 or newer.
 | **Tailwind CSS v4** | Design tokens live in one place (`src/app/globals.css` → `@theme`). No runtime CSS-in-JS cost. |
 | **Framer Motion** | Scroll reveals, the animated hero, layout animations (nav pill, portfolio filter) and accordions. Respects the visitor's "reduce motion" setting via `MotionConfig`. |
 | **Lucide** | Consistent, tree-shaken icons. |
-| **next/font** | Geist, Geist Mono and Instrument Serif are self-hosted at build time, so there are no layout shifts or third-party font requests. |
+| **next/font** | Inter (body), Space Grotesk (headlines), Geist Mono (labels) and Alfa Slab One (logo wordmark) are self-hosted at build time, so there are no layout shifts or third-party font requests. |
 
 No other runtime dependencies: class merging, validation and email sending are done with small local helpers.
 
@@ -57,12 +57,30 @@ src/
     cn.ts
 ```
 
+## Dark and light mode
+
+- The theme is set by `data-theme="light" | "dark"` on `<html>`. A tiny inline script in `layout.tsx` applies it before
+  the first paint, so there is no flash.
+- First visit follows the visitor's system setting. Once they use the sun/moon toggle in the header, the choice is
+  saved in `localStorage` (`ah-theme`) and remembered.
+- Logic lives in `src/components/theme/` (`ThemeProvider`, `ThemeToggle`). Both themes are designed separately:
+  dark uses near-black with navy sections, light uses white with light-grey sections.
+
+## Services
+
+Business websites, corporate websites, landing pages, website redesigns, custom web development and website
+optimisation. Every build is responsive (covered as an included feature and in the FAQ). Edit them in `data.ts`.
+
 ## Customising the brand
 
 1. **Name, contact details, founders, socials** → `src/lib/site.ts`.
-2. **Colours and typography** → the `@theme` block in `src/app/globals.css` (`--color-accent` is the brand orange).
-   Fonts are set in `src/app/layout.tsx`.
-3. **Logo** → replace `LogoMark` in `src/components/ui/Logo.tsx` and `src/app/icon.svg` with your SVG.
+2. **Colours and typography** → the tokens at the top of `src/app/globals.css`. `:root` is the light theme and
+   `[data-theme="dark"]` redefines the same tokens for dark. Brand palette: Black `#050505`, Light Navy `#18243A`,
+   Bright Green `#39FF14` (used sparingly for CTAs, hovers, highlights and small accents). Fonts are set in `src/app/layout.tsx`.
+3. **Logo** → the dot-grid mark is drawn as vector in `src/components/ui/Logo.tsx` (the four core dots are green, the rest
+   follow the text colour, so it works on both themes). Ready-made files are in `public/brand/`:
+   `ah-tech-mark-light.svg` / `ah-tech-logo-light.png` for light backgrounds, `ah-tech-mark-dark.svg` /
+   `ah-tech-logo-dark.png` for dark backgrounds (transparent PNGs), plus versions on white and navy and an app icon.
 4. **Copy, prices, FAQs** → `src/lib/data.ts`.
 5. **Social sharing image** → `src/app/opengraph-image.tsx`.
 6. **Site URL** → set `NEXT_PUBLIC_SITE_URL` (used for canonical URLs, sitemap and Open Graph).

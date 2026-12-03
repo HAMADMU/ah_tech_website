@@ -2,26 +2,53 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
-/** Monogram logo. Replace the mark with your own SVG when your branding is ready. */
-export function LogoMark({ className }: { className?: string }) {
+/**
+ * AH Tech dot-grid mark, redrawn as vector from the supplied logo.
+ * The four core dots carry the brand green; the rest follow the text colour,
+ * so the mark works on both light and dark backgrounds.
+ */
+const DOTS: Array<[number, number, number, "core" | "ring"]> = [
+  // [cx, cy, r, role] on a 200 x 200 grid
+  [78, 10.5, 4.7, "ring"], [122, 10.5, 4.7, "ring"],
+  [35, 34.5, 9.5, "ring"], [78, 34.5, 9.5, "ring"], [122, 34.5, 9.5, "ring"], [165, 34.5, 9.5, "ring"],
+  [11, 77.5, 4.7, "ring"], [35, 77.5, 9.5, "ring"], [76, 76, 16.7, "core"], [124, 76, 16.7, "core"], [165, 77.5, 9.5, "ring"], [189, 77.5, 4.7, "ring"],
+  [11, 122.5, 4.7, "ring"], [35, 122.5, 9.5, "ring"], [76, 124, 16.7, "core"], [124, 124, 16.7, "core"], [165, 122.5, 9.5, "ring"], [189, 122.5, 4.7, "ring"],
+  [35, 165.5, 9.5, "ring"], [78, 165.5, 9.5, "ring"], [122, 165.5, 9.5, "ring"], [165, 165.5, 9.5, "ring"],
+  [78, 189.5, 4.7, "ring"], [122, 189.5, 4.7, "ring"],
+];
+
+export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className={cn("size-7", className)} aria-hidden>
-      <rect width="32" height="32" rx="9" fill="#f4f4f5" />
-      <g fill="none" stroke="#08080a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7.5 23 12 9l4.5 14" />
-        <path d="M9.4 18h5.2" />
-        <path d="M20 9v14M25 9v14" />
-      </g>
-      <path d="M20 16h5" stroke="#ff6a3d" strokeWidth="2.4" strokeLinecap="round" />
+    <svg viewBox="0 0 200 200" className={cn("size-8", className)} aria-hidden>
+      {DOTS.map(([cx, cy, r, role], i) => (
+        <circle
+          key={i}
+          cx={cx}
+          cy={cy}
+          r={r}
+          className={cn(
+            "transition-[fill,transform] duration-500",
+            role === "core" && !mono ? "fill-green" : "fill-current",
+          )}
+        />
+      ))}
     </svg>
+  );
+}
+
+export function LogoWordmark({ className }: { className?: string }) {
+  return (
+    <span className={cn("font-brand leading-none tracking-[0.01em] text-heading", className)}>
+      AH <span className="text-heading">tech</span>
+    </span>
   );
 }
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex items-center gap-2.5", className)} aria-label={`${site.name} home`}>
-      <LogoMark className="transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg]" />
-      <span className="text-[17px] font-semibold tracking-[-0.02em]">{site.name}</span>
+    <Link href="/" className={cn("group inline-flex items-center gap-2.5 text-heading", className)} aria-label={`${site.name} home`}>
+      <LogoMark className="size-8 transition-transform duration-700 ease-out-expo group-hover:rotate-90" />
+      <LogoWordmark className="text-[22px]" />
     </Link>
   );
 }

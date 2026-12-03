@@ -3,7 +3,7 @@
  * Components read from this file so content and layout stay separate.
  */
 
-export type ServiceId = "business" | "ecommerce" | "redesign" | "landing" | "custom";
+export type ServiceId = "business" | "corporate" | "landing" | "redesign" | "custom" | "optimisation";
 
 export type Service = {
   id: ServiceId;
@@ -36,40 +36,22 @@ export const services: Service[] = [
     priceFrom: "£2,500",
   },
   {
-    id: "ecommerce",
-    title: "E-commerce Development",
-    short: "Online stores designed to sell: beautiful product pages, quick checkout, simple management.",
+    id: "corporate",
+    title: "Corporate Websites",
+    short: "Authoritative, multi-page sites for established firms that need to look the part.",
     description:
-      "We build online shops that feel premium and convert. From product discovery to checkout, every step is designed to remove friction, while you get an admin that makes managing products, stock and orders simple.",
+      "For companies where credibility is everything. We create structured, scalable corporate websites with clear navigation, strong brand presentation and a content system your team can manage, from leadership profiles to news and careers.",
     deliverables: [
-      "Shopify or headless storefront",
-      "Conversion-focused product pages",
-      "Secure payments & checkout",
-      "Inventory, shipping & tax setup",
-      "Email & marketing integrations",
-      "Training for your team",
+      "Brand-aligned design system",
+      "Scalable page architecture",
+      "Team, news & careers sections",
+      "Multi-user content management",
+      "Accessibility to WCAG AA",
+      "Analytics & reporting setup",
     ],
-    idealFor: "Retailers, product brands and businesses moving sales online.",
+    idealFor: "Professional services, financial and legal firms, B2B and growing companies.",
     timeline: "5–8 weeks",
     priceFrom: "£5,000",
-  },
-  {
-    id: "redesign",
-    title: "Website Redesign",
-    short: "Turn a dated, slow or underperforming site into a modern asset that actually performs.",
-    description:
-      "If your current site feels out of date, loads slowly or simply isn't bringing in work, we'll audit what's holding it back, keep what's valuable (including your search rankings) and rebuild it to modern standards.",
-    deliverables: [
-      "Full UX, content & performance audit",
-      "Fresh visual design",
-      "Content migration",
-      "SEO-safe redirects",
-      "Speed & accessibility improvements",
-      "Before/after reporting",
-    ],
-    idealFor: "Established businesses whose website no longer reflects their quality.",
-    timeline: "4–6 weeks",
-    priceFrom: "£3,000",
   },
   {
     id: "landing",
@@ -90,11 +72,29 @@ export const services: Service[] = [
     priceFrom: "£1,200",
   },
   {
-    id: "custom",
-    title: "Custom Development",
-    short: "Booking systems, portals, integrations and web apps built around how you work.",
+    id: "redesign",
+    title: "Website Redesigns",
+    short: "Turn a dated, slow or underperforming site into a modern asset that actually performs.",
     description:
-      "When off-the-shelf tools don't fit, we build them. From booking flows and client portals to API integrations and internal tools, we create reliable, maintainable software that saves time and unlocks growth.",
+      "If your current site feels out of date, loads slowly or simply isn't bringing in work, we'll audit what's holding it back, keep what's valuable (including your search rankings) and rebuild it to modern standards.",
+    deliverables: [
+      "Full UX, content & performance audit",
+      "Fresh visual design",
+      "Content migration",
+      "SEO-safe redirects",
+      "Speed & accessibility improvements",
+      "Before/after reporting",
+    ],
+    idealFor: "Established businesses whose website no longer reflects their quality.",
+    timeline: "4–6 weeks",
+    priceFrom: "£3,000",
+  },
+  {
+    id: "custom",
+    title: "Custom Web Development",
+    short: "Booking systems, client portals, integrations and web apps built around how you work.",
+    description:
+      "When off-the-shelf tools don't fit, we build them. From booking flows and client portals to API integrations and internal dashboards, we create reliable, maintainable software that saves time and unlocks growth.",
     deliverables: [
       "Discovery & technical planning",
       "Custom features & dashboards",
@@ -107,15 +107,33 @@ export const services: Service[] = [
     timeline: "Scoped per project",
     priceFrom: "Custom quote",
   },
+  {
+    id: "optimisation",
+    title: "Website Optimisation",
+    short: "Make your existing site faster, easier to find and better at turning visitors into leads.",
+    description:
+      "Not every website needs rebuilding. We tune what you already have: page speed, Core Web Vitals, technical SEO, mobile experience and conversion paths, with clear before-and-after measurements.",
+    deliverables: [
+      "Speed & Core Web Vitals tuning",
+      "Technical SEO fixes",
+      "Mobile & responsive improvements",
+      "Conversion & UX review",
+      "Accessibility fixes",
+      "Monthly care plans available",
+    ],
+    idealFor: "Businesses with a decent site that's slow, hard to find or under-converting.",
+    timeline: "1–3 weeks",
+    priceFrom: "£750",
+  },
 ];
 
-export type ProjectLayout = "editorial" | "store" | "saas" | "listing";
+export type ProjectLayout = "editorial" | "corporate" | "saas" | "listing";
 
 export type Project = {
   slug: string;
   name: string;
   industry: string;
-  category: "Business Website" | "E-commerce" | "Redesign" | "Landing Page" | "Custom Development";
+  category: "Business Website" | "Corporate Website" | "Redesign" | "Landing Page" | "Custom Development" | "Optimisation";
   year: string;
   summary: string;
   challenge: string;
@@ -151,21 +169,21 @@ export const projects: Project[] = [
     palette: { bg: "#1c1410", surface: "#2a1e17", fg: "#f6e9dc", muted: "#b49a85", accent: "#e8743b" },
   },
   {
-    slug: "northbound-outfitters",
-    name: "Northbound Outfitters",
-    industry: "Outdoor Apparel",
-    category: "E-commerce",
+    slug: "meridian-partners",
+    name: "Meridian Partners",
+    industry: "Professional Services",
+    category: "Corporate Website",
     year: "2026",
-    summary: "A performance-first online store for a technical outdoor clothing brand.",
+    summary: "An authoritative corporate website for a growing advisory and consulting firm.",
     challenge:
-      "Outdoor shoppers compare specs carefully. A cluttered catalogue and a long checkout lead to abandoned baskets, especially on mobile.",
+      "A respected firm with an outdated, brochure-style site that undersold its expertise and made it hard for prospects to understand its services or contact the right partner.",
     approach:
-      "A clean, spec-forward product experience with smart filtering, size guidance and a streamlined three-step checkout, all on a headless Shopify foundation.",
-    highlights: ["Headless Shopify storefront", "Smart product filtering", "Size & fit guidance", "3-step checkout"],
-    goals: ["Reduce checkout friction", "Make specs easy to compare", "Scale for seasonal peaks"],
-    stack: ["Next.js", "Shopify Storefront API", "Stripe", "Algolia"],
-    layout: "store",
-    palette: { bg: "#eef0ea", surface: "#ffffff", fg: "#18201a", muted: "#6b7568", accent: "#2f6b3b" },
+      "A confident, structured corporate presence with clear service lines, partner profiles, insights publishing and direct routes to the right expert, all managed in-house.",
+    highlights: ["Service line architecture", "Partner & team profiles", "Insights & news publishing", "Multi-user CMS"],
+    goals: ["Communicate expertise instantly", "Route enquiries to the right partner", "Publish insights without developers"],
+    stack: ["Next.js", "Sanity CMS", "HubSpot", "Vercel"],
+    layout: "corporate",
+    palette: { bg: "#f4f6f9", surface: "#ffffff", fg: "#0f1b2d", muted: "#5d6b7f", accent: "#18243a" },
   },
   {
     slug: "clearview-dental",
@@ -222,16 +240,16 @@ export const projects: Project[] = [
     slug: "kinetic-studio",
     name: "Kinetic Studio",
     industry: "Fitness",
-    category: "Business Website",
+    category: "Optimisation",
     year: "2026",
-    summary: "A high-energy site for a boutique fitness studio with class timetables and memberships.",
+    summary: "A speed, mobile and conversion overhaul for a boutique fitness studio's existing website.",
     challenge:
-      "The studio's brand was bold in person but invisible online, and members had to use a clunky third-party app to see classes.",
+      "The studio's site looked fine but loaded slowly on phones, ranked poorly locally and lost visitors before they ever reached the class timetable.",
     approach:
-      "A striking, motion-rich design with a live class timetable, membership comparison and intro-offer funnel designed for Instagram traffic.",
-    highlights: ["Live class timetable", "Membership comparison", "Intro offer funnel", "Instagram-first mobile UX"],
-    goals: ["Convert social traffic", "Showcase the studio's energy", "Simplify membership sign-up"],
-    stack: ["Next.js", "Mindbody API", "Stripe", "Vercel"],
+      "Rather than a rebuild, we optimised: image and script performance, Core Web Vitals, local SEO, a mobile-first timetable and a clearer intro-offer journey.",
+    highlights: ["Core Web Vitals tuning", "Mobile-first timetable", "Local SEO fixes", "Simplified intro-offer flow"],
+    goals: ["Load in under 2 seconds on 4G", "Convert more social traffic", "Improve local search visibility"],
+    stack: ["Next.js", "Mindbody API", "Vercel Analytics", "Search Console"],
     layout: "saas",
     palette: { bg: "#111111", surface: "#1d1d1d", fg: "#f5f5f0", muted: "#9a9a92", accent: "#d7ff3a" },
   },
@@ -275,7 +293,7 @@ export const reasons = [
   },
   {
     title: "Built to convert",
-    description: "Every layout decision starts with a business goal: more calls, more bookings, more sales. Pretty is the baseline, not the point.",
+    description: "Every layout decision starts with a business goal: more calls, more bookings, more enquiries. Pretty is the baseline, not the point.",
   },
   {
     title: "Fast by default",
@@ -323,15 +341,19 @@ export const testimonials = [
 export const faqs = [
   {
     q: "How much does a website cost?",
-    a: "Most business websites start from £2,500 and online stores from £5,000. Every project gets a fixed quote after a free discovery call, so there are no surprises.",
+    a: "Landing pages start from £1,200, business websites from £2,500 and corporate websites from £5,000. Every project gets a fixed quote after a free discovery call, so there are no surprises.",
   },
   {
     q: "How long will it take?",
-    a: "Landing pages can launch in as little as 10 days. A typical business website takes 3–5 weeks and an e-commerce store 5–8 weeks, depending on scope and content.",
+    a: "Landing pages can launch in as little as 10 days. A typical business website takes 3–5 weeks and a corporate website 5–8 weeks, depending on scope and content.",
+  },
+  {
+    q: "Will my website work on phones and tablets?",
+    a: "Always. Every site we build is fully responsive and designed mobile-first, then tested on real phones, tablets and desktops before launch.",
   },
   {
     q: "Will I be able to update the website myself?",
-    a: "Yes. We set up a simple content editor so you can update text, images, products and blog posts without touching code, and we train you on it.",
+    a: "Yes. We set up a simple content editor so you can update text, images, team members and blog posts without touching code, and we train you on it.",
   },
   {
     q: "Do you help with hosting, domains and SEO?",
@@ -339,29 +361,28 @@ export const faqs = [
   },
   {
     q: "What happens after launch?",
-    a: "We offer optional monthly care plans covering updates, backups, monitoring and small improvements. Or we hand everything over to you. It's your choice.",
+    a: "We offer optional monthly care plans covering updates, backups, monitoring and ongoing optimisation. Or we hand everything over to you. It's your choice.",
   },
 ];
 
-export const techStack = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Shopify",
-  "Stripe",
-  "Tailwind CSS",
-  "Sanity",
-  "Vercel",
-  "Framer Motion",
-  "PostgreSQL",
+export const capabilities = [
+  "Business websites",
+  "Corporate websites",
+  "Landing pages",
+  "Website redesigns",
+  "Custom web development",
+  "Responsive design",
+  "Website optimisation",
+  "Technical SEO",
 ];
 
 export const projectTypes = [
   "Business website",
-  "E-commerce store",
-  "Website redesign",
+  "Corporate website",
   "Landing page",
-  "Custom development",
+  "Website redesign",
+  "Custom web development",
+  "Website optimisation",
   "Not sure yet",
 ] as const;
 

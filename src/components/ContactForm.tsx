@@ -15,10 +15,11 @@ const initial: ContactPayload = { name: "", email: "", business: "", projectType
 /** Maps service names used in ?type= links to project type options. */
 const typeFromService: Record<string, string> = {
   "Business Websites": "Business website",
-  "E-commerce Development": "E-commerce store",
-  "Website Redesign": "Website redesign",
+  "Corporate Websites": "Corporate website",
   "Landing Pages": "Landing page",
-  "Custom Development": "Custom development",
+  "Website Redesigns": "Website redesign",
+  "Custom Web Development": "Custom web development",
+  "Website Optimisation": "Website optimisation",
 };
 
 export function ContactForm() {
@@ -78,7 +79,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="ring-gradient relative rounded-3xl bg-ink-2 p-6 sm:p-10">
+    <div className="relative rounded-[28px] border border-line bg-surface p-6 shadow-[var(--shadow)] sm:p-10">
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <motion.div
@@ -89,10 +90,10 @@ export function ContactForm() {
             className="flex min-h-[540px] flex-col items-center justify-center text-center"
             role="status"
           >
-            <span className="flex size-16 items-center justify-center rounded-full bg-emerald-400/15">
-              <CircleCheck className="size-8 text-emerald-300" aria-hidden />
+            <span className="flex size-20 items-center justify-center rounded-full bg-navy shadow-[0_0_0_8px_var(--glow)]">
+              <CircleCheck className="size-10 text-green" strokeWidth={2} aria-hidden />
             </span>
-            <h2 className="mt-6 text-3xl font-semibold tracking-tight">Thank you, message received.</h2>
+            <h2 className="mt-8 text-4xl font-bold tracking-[-0.04em]">Thank you, message received.</h2>
             <p className="mt-3 max-w-sm leading-relaxed text-muted">
               We&apos;ll review your project and get back to you {site.responseTime}. Keep an eye on your inbox.
             </p>
@@ -149,7 +150,7 @@ export function ContactForm() {
             </div>
 
             {status === "error" && (
-              <p role="alert" className="mt-6 flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-200">
+              <p role="alert" className="mt-6 flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm font-medium text-red-700 dark:text-red-200">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {serverError} You can also email us directly at{" "}
                 <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
@@ -163,7 +164,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-fg px-7 text-[15px] font-medium text-ink transition-all hover:bg-white hover:shadow-[0_12px_40px_-8px_rgba(255,106,61,0.55)] disabled:opacity-70 sm:w-auto"
+                className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-green px-7 text-[15px] font-semibold text-green-ink transition-all hover:-translate-y-0.5 hover:shadow-[0_0_0_5px_var(--glow),0_14px_40px_-10px_rgba(57,255,20,0.7)] disabled:opacity-70 sm:w-auto"
               >
                 {status === "submitting" ? (
                   <>
@@ -186,15 +187,15 @@ export function ContactForm() {
 
 function inputCls(error?: string) {
   return cn(
-    "block h-12 w-full rounded-xl border bg-white/[0.03] px-4 text-[15px] text-fg placeholder:text-subtle transition-[border-color,box-shadow,background-color] outline-none focus:bg-white/[0.05] focus:ring-4",
-    error ? "border-red-400/60 focus:border-red-400 focus:ring-red-400/15" : "border-line-strong focus:border-accent/70 focus:ring-accent/15",
+    "block h-13 w-full rounded-xl border bg-surface-2 px-4 text-[15px] text-heading placeholder:text-subtle transition-[border-color,box-shadow,background-color] outline-none focus:bg-surface focus:ring-4",
+    error ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/15" : "border-line-strong focus:border-green focus:ring-[var(--glow)]",
   );
 }
 
 function Field({ id, label, error, required, className, children }: { id: string; label: string; error?: string; required?: boolean; className?: string; children: React.ReactNode }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-sm font-medium text-fg/90">
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-heading">
         {label}
         {required && (
           <span className="ml-0.5 text-accent" aria-hidden>
@@ -204,7 +205,7 @@ function Field({ id, label, error, required, className, children }: { id: string
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-300">
+        <p id={`${id}-error`} className="mt-2 text-xs font-medium text-red-600 dark:text-red-300">
           {error}
         </p>
       )}

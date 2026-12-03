@@ -22,12 +22,12 @@ export function WorkGrid() {
             onClick={() => setActive(f)}
             aria-pressed={active === f}
             className={cn(
-              "relative rounded-full px-4 py-2 text-sm transition-colors",
-              active === f ? "text-ink" : "border border-line text-muted hover:text-fg",
+              "relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors",
+              active === f ? "text-white" : "border border-line-strong text-muted hover:border-green hover:text-heading",
             )}
           >
             {active === f && (
-              <motion.span layoutId="work-filter" className="absolute inset-0 -z-10 rounded-full bg-fg" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
+              <motion.span layoutId="work-filter" className="absolute inset-0 -z-10 rounded-full bg-navy" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
             )}
             {f}
           </button>
