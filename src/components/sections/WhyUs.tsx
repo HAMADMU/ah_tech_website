@@ -41,7 +41,7 @@ export function WhyUs() {
               <dt className="mt-3 text-sm font-medium text-muted">{c.label}</dt>
               <dd className="font-display text-6xl font-bold tracking-[-0.06em] text-heading md:text-7xl">
                 {c.value}
-                <span className="text-green">.</span>
+                <span className="text-accent">.</span>
               </dd>
             </Reveal>
           ))}

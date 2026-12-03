@@ -8,7 +8,7 @@ export function SampleBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-navy/90 px-3 py-1.5 font-mono text-[10px] font-medium tracking-[0.14em] text-white uppercase backdrop-blur",
+        "inline-flex items-center gap-1.5 rounded-full bg-navy/90 px-3 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur",
         className,
       )}
     >

@@ -35,7 +35,7 @@ export function Hero() {
           transition={{ duration: 0.7, ease }}
           className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-surface/80 py-1.5 pr-4 pl-1.5 text-[13px] font-medium text-muted shadow-[var(--shadow)] backdrop-blur"
         >
-          <span className="rounded-full bg-navy px-2.5 py-1 font-mono text-[10.5px] tracking-[0.14em] text-green uppercase">New</span>
+          <span className="rounded-full bg-navy px-2.5 py-1 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-green uppercase">New</span>
           Now booking projects for 2027
           <span className="relative flex size-2" aria-hidden>
             <span className="absolute inset-0 animate-ping rounded-full bg-green/70" />

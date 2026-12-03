@@ -96,7 +96,7 @@ export default function AboutPage() {
                       {f.initials}
                       <span className="text-green">.</span>
                     </span>
-                    <span className="absolute bottom-5 left-5 rounded-full bg-black/40 px-3 py-1.5 font-mono text-[10px] font-medium tracking-[0.14em] text-white uppercase backdrop-blur">
+                    <span className="absolute bottom-5 left-5 rounded-full bg-black/40 px-3 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur">
                       Photo placeholder
                     </span>
                   </div>

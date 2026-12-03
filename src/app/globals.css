@@ -142,7 +142,7 @@
     @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-[11.5px] font-medium tracking-[0.2em] text-muted uppercase;
+    @apply inline-flex items-center gap-2.5 font-mono text-[12.5px] font-semibold tracking-[0.18em] text-muted uppercase;
   }
   /* Brand dot-grid backdrop (echoes the logo mark) */
   .bg-dots {

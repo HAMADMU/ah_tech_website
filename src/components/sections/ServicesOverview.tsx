@@ -56,7 +56,7 @@ export function ServicesOverview() {
                   <div className="mt-auto flex items-center justify-between pt-8">
                     <p className="text-sm font-medium text-subtle">
                       <span className="text-heading">{s.priceFrom.startsWith("£") ? `From ${s.priceFrom}` : s.priceFrom}</span>
-                      <span className="mx-2 text-line-strong">/</span>
+                      <span className="mx-2 text-subtle">/</span>
                       {s.timeline}
                     </p>
                     <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-green group-hover:bg-green group-hover:text-green-ink">
