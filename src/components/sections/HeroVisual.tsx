@@ -76,7 +76,7 @@ function BrowserWindow() {
           <div>
             <Stagger delay={1.05}>
               <span className="inline-block rounded-full bg-[#18243a] px-2.5 py-1 font-mono text-[9px] tracking-widest text-[#39ff14] uppercase sm:text-[10px]">
-                Consultancy · London
+                Consultancy · Manchester
               </span>
             </Stagger>
             <Stagger delay={1.15}>

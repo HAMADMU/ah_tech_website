@@ -63,7 +63,7 @@ const organizationJsonLd = {
   url: site.url,
   email: site.email,
   areaServed: "GB",
-  address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+  address: { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },
   serviceType: ["Web design", "Website development", "Corporate websites", "Landing pages", "Website redesign", "Website optimisation"],
 };
 
