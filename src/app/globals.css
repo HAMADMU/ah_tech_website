@@ -8,24 +8,24 @@
    tokens. Brand: Black #050505 · Light Navy #18243A · Green #39FF14
 ---------------------------------------------------------------- */
 :root {
-  --bg: #edefe5; /* warm off-white page ground */
-  --bg-2: #e2e5d8; /* alternate sections */
-  --surface: #f8f9f3; /* raised panels */
-  --surface-2: #e5e8dd; /* wells, inputs */
+  --bg: #e9e8db; /* warm cream page ground (from the logo's background) */
+  --bg-2: #dedcca; /* alternate sections */
+  --surface: #f3f2e8; /* raised panels */
+  --surface-2: #e2e0d1; /* wells, inputs */
   --fg: #050505;
-  --heading: #070d18;
-  --muted: #2c3648;
-  --subtle: #4a5467;
-  --line: rgb(11 20 36 / 0.11);
-  --line-strong: rgb(11 20 36 / 0.2);
+  --heading: #050505;
+  --muted: #1c2230;
+  --subtle: #333b4a;
+  --line: rgb(5 5 5 / 0.13);
+  --line-strong: rgb(5 5 5 / 0.24);
   --navy: #18243a;
   --navy-deep: #101a2c;
   --green: #39ff14;
   --green-ink: #050505; /* text on green */
-  --accent-text: #0f7300; /* green used as text/icon on light grounds */
-  --glow: rgb(57 255 20 / 0.18);
+  --accent-text: #0b5c00; /* green used as text/icon on light grounds */
+  --glow: rgb(57 255 20 / 0.08);
   --shadow: 0 1px 2px rgb(11 20 36 / 0.04), 0 12px 40px -12px rgb(11 20 36 / 0.14);
-  --dot: rgb(11 20 36 / 0.2);
+  --dot: rgb(5 5 5 / 0.16);
   color-scheme: light;
 }
 
@@ -184,15 +184,16 @@
   .accent-word {
     color: var(--heading);
     /* Solid highlighter block behind the word, so the letters stay fully legible */
-    background-color: var(--green);
-    border-radius: 0.12em;
+    /* Inset from the top so it never covers descenders on the line above */
+    background-image: linear-gradient(transparent 20%, var(--green) 20%, var(--green) 96%, transparent 96%);
+    background-repeat: no-repeat;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     padding-inline: 0.1em;
   }
   [data-theme="dark"] .accent-word {
     color: var(--green);
-    background-color: transparent;
+    background-image: none;
     padding-inline: 0;
     text-shadow: 0 0 40px rgb(57 255 20 / 0.35);
   }
