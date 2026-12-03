@@ -8,24 +8,24 @@
    tokens. Brand: Black #050505 · Light Navy #18243A · Green #39FF14
 ---------------------------------------------------------------- */
 :root {
-  --bg: #ffffff;
-  --bg-2: #f3f5f8; /* alternate sections */
-  --surface: #ffffff; /* raised panels */
-  --surface-2: #eef1f5; /* wells, inputs */
+  --bg: #edefe5; /* warm off-white page ground */
+  --bg-2: #e2e5d8; /* alternate sections */
+  --surface: #f8f9f3; /* raised panels */
+  --surface-2: #e5e8dd; /* wells, inputs */
   --fg: #050505;
-  --heading: #0b1424;
-  --muted: #475266;
-  --subtle: #6b7589;
-  --line: rgb(11 20 36 / 0.09);
-  --line-strong: rgb(11 20 36 / 0.16);
+  --heading: #070d18;
+  --muted: #2c3648;
+  --subtle: #4a5467;
+  --line: rgb(11 20 36 / 0.11);
+  --line-strong: rgb(11 20 36 / 0.2);
   --navy: #18243a;
   --navy-deep: #101a2c;
   --green: #39ff14;
   --green-ink: #050505; /* text on green */
-  --accent-text: #138a00; /* green used as text/icon on light grounds */
+  --accent-text: #0f7300; /* green used as text/icon on light grounds */
   --glow: rgb(57 255 20 / 0.18);
   --shadow: 0 1px 2px rgb(11 20 36 / 0.04), 0 12px 40px -12px rgb(11 20 36 / 0.14);
-  --dot: rgb(11 20 36 / 0.16);
+  --dot: rgb(11 20 36 / 0.2);
   color-scheme: light;
 }
 
@@ -183,15 +183,17 @@
 @layer components {
   .accent-word {
     color: var(--heading);
-    background-image: linear-gradient(transparent 66%, var(--green) 66%, var(--green) 90%, transparent 90%);
-    background-repeat: no-repeat;
+    /* Solid highlighter block behind the word, so the letters stay fully legible */
+    background-color: var(--green);
+    border-radius: 0.12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    padding-inline: 0.04em;
+    padding-inline: 0.1em;
   }
   [data-theme="dark"] .accent-word {
     color: var(--green);
-    background-image: none;
+    background-color: transparent;
+    padding-inline: 0;
     text-shadow: 0 0 40px rgb(57 255 20 / 0.35);
   }
 }
