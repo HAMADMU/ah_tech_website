@@ -61,8 +61,11 @@ src/
 
 - The theme is set by `data-theme="light" | "dark"` on `<html>`. A tiny inline script in `layout.tsx` applies it before
   the first paint, so there is no flash.
-- First visit follows the visitor's system setting. Once they use the sun/moon toggle in the header, the choice is
-  saved in `localStorage` (`ah-theme`) and remembered.
+- The theme follows the sun: light from sunrise to sunset, dark otherwise. Sunrise and sunset are calculated in the
+  browser for Manchester (`LAT`/`LNG` in `ThemeProvider.tsx`), with no location prompt, and the site switches live if
+  the page is open at that moment.
+- The sun/moon toggle in the header still works. A manual choice is saved in `localStorage` (`ah-theme`) until the
+  next sunrise or sunset, then the site goes back to following the sun.
 - Logic lives in `src/components/theme/` (`ThemeProvider`, `ThemeToggle`). Both themes are designed separately:
   dark uses near-black with navy sections, light uses white with light-grey sections.
 
