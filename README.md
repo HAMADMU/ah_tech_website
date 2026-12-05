@@ -116,7 +116,7 @@ The API route re-validates on the server, rejects spam via a hidden honeypot fie
 
 ```bash
 RESEND_API_KEY=re_xxxxxxxx
-CONTACT_TO_EMAIL=hello@yourdomain.co.uk
+CONTACT_TO_EMAIL=albakriandhamad@gmail.com
 CONTACT_FROM_EMAIL="AH Tech Website <website@yourdomain.co.uk>"
 ```
 
