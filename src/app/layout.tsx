@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/ui/MotionProvider";
@@ -10,7 +10,6 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap", weight: ["400", "500", "600", "700"] });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const slab = Alfa_Slab_One({ subsets: ["latin"], weight: "400", variable: "--font-slab", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -73,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en-GB"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${inter.variable} ${space.variable} ${geistMono.variable} ${slab.variable}`}
+      className={`${inter.variable} ${space.variable} ${geistMono.variable}`}
     >
       <head>
         {/* Sets the theme before first paint: saved choice, else the OS setting. */}

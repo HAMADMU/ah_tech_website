@@ -92,7 +92,7 @@ export default function AboutPage() {
                             : "radial-gradient(circle at 75% 25%, rgba(57,255,20,0.22), transparent 55%)",
                       }}
                     />
-                    <span aria-hidden className="absolute inset-0 flex items-center justify-center font-brand text-[8rem] leading-none text-white md:text-[10rem]">
+                    <span aria-hidden className="absolute inset-0 flex items-center justify-center font-display text-[8rem] font-bold leading-none tracking-tight text-white md:text-[10rem]">
                       {f.initials}
                       <span className="text-green">.</span>
                     </span>

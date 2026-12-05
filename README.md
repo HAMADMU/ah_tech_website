@@ -24,7 +24,7 @@ Requires Node.js 20.9 or newer.
 | **Tailwind CSS v4** | Design tokens live in one place (`src/app/globals.css` → `@theme`). No runtime CSS-in-JS cost. |
 | **Framer Motion** | Scroll reveals, the animated hero, layout animations (nav pill, portfolio filter) and accordions. Respects the visitor's "reduce motion" setting via `MotionConfig`. |
 | **Lucide** | Consistent, tree-shaken icons. |
-| **next/font** | Inter (body), Space Grotesk (headlines), Geist Mono (labels) and Alfa Slab One (logo wordmark) are self-hosted at build time, so there are no layout shifts or third-party font requests. |
+| **next/font** | Inter (body), Space Grotesk (headlines), Geist Mono (labels) are self-hosted (the logo wordmark is an SVG traced from the brand artwork) at build time, so there are no layout shifts or third-party font requests. |
 
 No other runtime dependencies: class merging, validation and email sending are done with small local helpers.
 

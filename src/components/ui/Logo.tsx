@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
+import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "./wordmarkPath";
 
 /**
  * AH Tech dot-grid mark, redrawn as vector from the supplied logo.
@@ -36,19 +37,20 @@ export function LogoMark({ className, mono = false }: { className?: string; mono
   );
 }
 
+/** Stacked "AH / TECH" stencil wordmark. Inherits the text colour, so it works on both themes. */
 export function LogoWordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("font-brand leading-none tracking-[0.01em] text-heading", className)}>
-      AH <span className="text-heading">tech</span>
-    </span>
+    <svg viewBox={WORDMARK_VIEWBOX} className={cn("h-9 w-auto shrink-0 fill-current text-heading", className)} role="img" aria-label="AH Tech">
+      <path d={WORDMARK_PATH} />
+    </svg>
   );
 }
 
 export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-heading", className)} aria-label={`${site.name} home`}>
-      <LogoMark className="size-8 transition-transform duration-700 ease-out-expo group-hover:rotate-90" />
-      <LogoWordmark className="text-[22px]" />
+      <LogoMark className="size-9 transition-transform duration-700 ease-out-expo group-hover:rotate-90" />
+      <LogoWordmark className="h-9" />
     </Link>
   );
 }
