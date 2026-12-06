@@ -1,5 +1,5 @@
 /**
- * Site content. Edit copy, prices, projects and FAQs here.
+ * Site content. Edit copy and FAQs here.
  * Components read from this file so content and layout stay separate.
  */
 
@@ -13,7 +13,6 @@ export type Service = {
   deliverables: string[];
   idealFor: string;
   timeline: string;
-  priceFrom: string;
 };
 
 export const services: Service[] = [
@@ -33,7 +32,6 @@ export const services: Service[] = [
     ],
     idealFor: "Service businesses, consultancies, trades, clinics and local brands.",
     timeline: "3–5 weeks",
-    priceFrom: "£2,500",
   },
   {
     id: "corporate",
@@ -51,7 +49,6 @@ export const services: Service[] = [
     ],
     idealFor: "Professional services, financial and legal firms, B2B and growing companies.",
     timeline: "5–8 weeks",
-    priceFrom: "£5,000",
   },
   {
     id: "landing",
@@ -69,7 +66,6 @@ export const services: Service[] = [
     ],
     idealFor: "Campaigns, product launches, events and paid ad traffic.",
     timeline: "1–2 weeks",
-    priceFrom: "£1,200",
   },
   {
     id: "redesign",
@@ -87,7 +83,6 @@ export const services: Service[] = [
     ],
     idealFor: "Established businesses whose website no longer reflects their quality.",
     timeline: "4–6 weeks",
-    priceFrom: "£3,000",
   },
   {
     id: "custom",
@@ -105,7 +100,6 @@ export const services: Service[] = [
     ],
     idealFor: "Businesses with unique workflows, bookings or data needs.",
     timeline: "Scoped per project",
-    priceFrom: "Custom quote",
   },
   {
     id: "optimisation",
@@ -123,135 +117,6 @@ export const services: Service[] = [
     ],
     idealFor: "Businesses with a decent site that's slow, hard to find or under-converting.",
     timeline: "1–3 weeks",
-    priceFrom: "£750",
-  },
-];
-
-export type ProjectLayout = "editorial" | "corporate" | "saas" | "listing";
-
-export type Project = {
-  slug: string;
-  name: string;
-  industry: string;
-  category: "Business Website" | "Corporate Website" | "Redesign" | "Landing Page" | "Custom Development" | "Optimisation";
-  year: string;
-  summary: string;
-  challenge: string;
-  approach: string;
-  highlights: string[];
-  goals: string[];
-  stack: string[];
-  layout: ProjectLayout;
-  palette: { bg: string; surface: string; fg: string; muted: string; accent: string };
-};
-
-/**
- * IMPORTANT: These are sample / concept projects created to demonstrate
- * our capabilities. They are not real client work. Replace them with
- * real case studies as you complete projects.
- */
-export const projects: Project[] = [
-  {
-    slug: "ember-and-oak",
-    name: "Ember & Oak",
-    industry: "Restaurant & Hospitality",
-    category: "Business Website",
-    year: "2026",
-    summary: "A warm, atmospheric website for a wood-fired neighbourhood restaurant, built around table bookings.",
-    challenge:
-      "Independent restaurants live and die by bookings, yet many rely on slow, generic sites where the menu is a PDF and the booking button is hard to find.",
-    approach:
-      "We designed an editorial, photography-led experience with the menu as live, searchable content and a persistent 'Book a table' action on every screen, especially on mobile.",
-    highlights: ["Live, editable menus", "Integrated table booking", "Private dining enquiry flow", "Local SEO schema"],
-    goals: ["Make booking reachable in one tap", "Sub-second load on 4G", "Rank for local dining searches"],
-    stack: ["Next.js", "Headless CMS", "OpenTable API", "Vercel"],
-    layout: "editorial",
-    palette: { bg: "#1c1410", surface: "#2a1e17", fg: "#f6e9dc", muted: "#b49a85", accent: "#e8743b" },
-  },
-  {
-    slug: "meridian-partners",
-    name: "Meridian Partners",
-    industry: "Professional Services",
-    category: "Corporate Website",
-    year: "2026",
-    summary: "An authoritative corporate website for a growing advisory and consulting firm.",
-    challenge:
-      "A respected firm with an outdated, brochure-style site that undersold its expertise and made it hard for prospects to understand its services or contact the right partner.",
-    approach:
-      "A confident, structured corporate presence with clear service lines, partner profiles, insights publishing and direct routes to the right expert, all managed in-house.",
-    highlights: ["Service line architecture", "Partner & team profiles", "Insights & news publishing", "Multi-user CMS"],
-    goals: ["Communicate expertise instantly", "Route enquiries to the right partner", "Publish insights without developers"],
-    stack: ["Next.js", "Sanity CMS", "HubSpot", "Vercel"],
-    layout: "corporate",
-    palette: { bg: "#f4f6f9", surface: "#ffffff", fg: "#0f1b2d", muted: "#5d6b7f", accent: "#18243a" },
-  },
-  {
-    slug: "clearview-dental",
-    name: "Clearview Dental",
-    industry: "Healthcare",
-    category: "Redesign",
-    year: "2026",
-    summary: "A calm, reassuring redesign for a private dental practice, with online appointment booking.",
-    challenge:
-      "The practice's dated website looked clinical and untrustworthy, buried treatment pricing and made new patients phone to book.",
-    approach:
-      "We rebuilt the site around patient anxiety: transparent pricing, friendly team profiles, clear treatment explanations and 24/7 online booking.",
-    highlights: ["Online appointment booking", "Transparent treatment pricing", "Accessible, WCAG AA design", "SEO-safe migration"],
-    goals: ["Grow new patient enquiries", "Cut phone booking load", "Preserve existing rankings"],
-    stack: ["Next.js", "Sanity CMS", "Booking API", "Vercel"],
-    layout: "listing",
-    palette: { bg: "#f2f7fb", surface: "#ffffff", fg: "#0f2433", muted: "#5d7385", accent: "#1f8fc9" },
-  },
-  {
-    slug: "ledgerly",
-    name: "Ledgerly",
-    industry: "Fintech SaaS",
-    category: "Landing Page",
-    year: "2026",
-    summary: "A sharp launch page for a bookkeeping app built for UK sole traders.",
-    challenge:
-      "A new product in a crowded market needed to explain its value in seconds and capture early sign-ups from paid traffic.",
-    approach:
-      "A focused, single-goal page with an animated product preview, crisp benefit-led copy, social proof slots and a waitlist form wired into their CRM.",
-    highlights: ["Animated product preview", "Waitlist + CRM integration", "Event analytics", "A/B test variants"],
-    goals: ["Explain the product in 5 seconds", "Maximise waitlist sign-ups", "Lighthouse score of 95+"],
-    stack: ["Next.js", "Framer Motion", "HubSpot", "Plausible"],
-    layout: "saas",
-    palette: { bg: "#0b0d17", surface: "#151a2c", fg: "#eef0ff", muted: "#8b91b3", accent: "#7c8cff" },
-  },
-  {
-    slug: "harbour-homes",
-    name: "Harbour Homes",
-    industry: "Property",
-    category: "Custom Development",
-    year: "2026",
-    summary: "A bespoke property search platform for a coastal estate agency.",
-    challenge:
-      "Listings were scattered across portals and the agency's own site offered no real search, so buyers went elsewhere.",
-    approach:
-      "We built a custom property search with map view, saved searches and instant viewing requests, synced automatically from their CRM feed.",
-    highlights: ["Map-based property search", "CRM listing sync", "Saved searches & alerts", "Viewing request flow"],
-    goals: ["Own the buyer journey", "Capture more viewing requests", "Automate listing updates"],
-    stack: ["Next.js", "PostgreSQL", "Mapbox", "REST integrations"],
-    layout: "listing",
-    palette: { bg: "#f6f3ee", surface: "#ffffff", fg: "#1d2a33", muted: "#7a8288", accent: "#c4793a" },
-  },
-  {
-    slug: "kinetic-studio",
-    name: "Kinetic Studio",
-    industry: "Fitness",
-    category: "Optimisation",
-    year: "2026",
-    summary: "A speed, mobile and conversion overhaul for a boutique fitness studio's existing website.",
-    challenge:
-      "The studio's site looked fine but loaded slowly on phones, ranked poorly locally and lost visitors before they ever reached the class timetable.",
-    approach:
-      "Rather than a rebuild, we optimised: image and script performance, Core Web Vitals, local SEO, a mobile-first timetable and a clearer intro-offer journey.",
-    highlights: ["Core Web Vitals tuning", "Mobile-first timetable", "Local SEO fixes", "Simplified intro-offer flow"],
-    goals: ["Load in under 2 seconds on 4G", "Convert more social traffic", "Improve local search visibility"],
-    stack: ["Next.js", "Mindbody API", "Vercel Analytics", "Search Console"],
-    layout: "saas",
-    palette: { bg: "#111111", surface: "#1d1d1d", fg: "#f5f5f0", muted: "#9a9a92", accent: "#d7ff3a" },
   },
 ];
 
@@ -260,8 +125,8 @@ export const processSteps = [
     title: "Discover",
     duration: "Week 1",
     description:
-      "A free consultation to understand your business, customers and goals. We audit what exists, study competitors and agree a clear, fixed-price scope.",
-    points: ["Discovery call", "Goals & audience", "Fixed quote & timeline"],
+      "A free consultation to understand your business, customers and goals. We audit what exists, study competitors and agree a clear scope.",
+    points: ["Discovery call", "Goals & audience", "Scope & timeline"],
   },
   {
     title: "Design",
@@ -300,8 +165,8 @@ export const reasons = [
     description: "Hand-coded on a modern stack and optimised for Core Web Vitals, so pages load instantly and search engines take notice.",
   },
   {
-    title: "Clear, fixed pricing",
-    description: "A transparent quote before we start, agreed milestones and no surprise invoices. You'll always know where your project stands.",
+    title: "Clear communication",
+    description: "Agreed milestones, regular updates and straight answers. You'll always know where your project stands.",
   },
   {
     title: "Yours to own",
@@ -313,35 +178,10 @@ export const reasons = [
   },
 ];
 
-/**
- * PLACEHOLDER testimonials. Replace with genuine client feedback
- * (with permission) once you have it. Do not publish these as real.
- */
-export const testimonials = [
-  {
-    quote:
-      "Placeholder testimonial. Replace with a quote from a real client describing the result you delivered, for example more enquiries or a smoother booking process.",
-    name: "Client Name",
-    role: "Founder, Company Name",
-  },
-  {
-    quote:
-      "Placeholder testimonial. A great testimonial mentions a specific outcome and what it was like working with you: communication, speed and attention to detail.",
-    name: "Client Name",
-    role: "Managing Director, Company Name",
-  },
-  {
-    quote:
-      "Placeholder testimonial. Ask happy clients two questions: what problem did we solve, and what would you tell someone considering working with us?",
-    name: "Client Name",
-    role: "Owner, Company Name",
-  },
-];
-
 export const faqs = [
   {
     q: "How much does a website cost?",
-    a: "Landing pages start from £1,200, business websites from £2,500 and corporate websites from £5,000. Every project gets a fixed quote after a free discovery call, so there are no surprises.",
+    a: "Every project is different, so we talk through what you need on a free call first, then agree the cost with you before any work starts. No surprises.",
   },
   {
     q: "How long will it take?",
@@ -383,14 +223,5 @@ export const projectTypes = [
   "Website redesign",
   "Custom web development",
   "Website optimisation",
-  "Not sure yet",
-] as const;
-
-export const budgetRanges = [
-  "Under £2,500",
-  "£2,500 – £5,000",
-  "£5,000 – £10,000",
-  "£10,000 – £20,000",
-  "£20,000+",
   "Not sure yet",
 ] as const;

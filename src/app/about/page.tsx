@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const values = [
   { icon: Lightbulb, title: "Creativity with purpose", text: "Distinctive design that serves a goal. We never decorate for the sake of it." },
   { icon: Ruler, title: "Obsessive attention to detail", text: "Spacing, typography, load times, edge cases. The small things are the big things." },
-  { icon: Eye, title: "Radical transparency", text: "Clear pricing, honest timelines and straight answers, even when it's not what you expected." },
+  { icon: Eye, title: "Radical transparency", text: "Honest advice, realistic timelines and straight answers, even when it's not what you expected." },
   { icon: Sprout, title: "Your growth, our success", text: "We measure our work by what it does for your business, not by how many awards it wins." },
 ];
 

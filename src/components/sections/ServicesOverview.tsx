@@ -54,11 +54,7 @@ export function ServicesOverview() {
                   <h3 className="mt-8 text-2xl font-bold tracking-[-0.03em] md:text-[26px]">{s.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{s.short}</p>
                   <div className="mt-auto flex items-center justify-between pt-8">
-                    <p className="text-sm font-medium text-subtle">
-                      <span className="text-heading">{s.priceFrom.startsWith("£") ? `From ${s.priceFrom}` : s.priceFrom}</span>
-                      <span className="mx-2 text-subtle">/</span>
-                      {s.timeline}
-                    </p>
+                    <p className="text-sm font-medium text-subtle">{s.timeline}</p>
                     <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-green group-hover:bg-green group-hover:text-green-ink">
                       <ArrowUpRight className="size-[18px]" strokeWidth={2.25} aria-hidden />
                     </span>

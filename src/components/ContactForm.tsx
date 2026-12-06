@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CircleCheck, LoaderCircle, TriangleAlert } from "lucide-react";
-import { budgetRanges, projectTypes } from "@/lib/data";
+import { projectTypes } from "@/lib/data";
 import { validateContact, type ContactPayload, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const initial: ContactPayload = { name: "", email: "", business: "", projectType: "", budget: "", message: "", website: "" };
+const initial: ContactPayload = { name: "", email: "", business: "", projectType: "", message: "", website: "" };
 
 /** Maps service names used in ?type= links to project type options. */
 const typeFromService: Record<string, string> = {
@@ -122,19 +122,11 @@ export function ContactForm() {
               <Field id="business" label="Business name" error={errors.business} className="sm:col-span-2">
                 <input id="business" name="business" type="text" autoComplete="organization" value={values.business} onChange={update("business")} className={inputCls(errors.business)} aria-invalid={!!errors.business} placeholder="Company Ltd (optional)" />
               </Field>
-              <Field id="projectType" label="Type of project" error={errors.projectType} required>
+              <Field id="projectType" label="Type of project" error={errors.projectType} required className="sm:col-span-2">
                 <select id="projectType" name="projectType" value={values.projectType} onChange={update("projectType")} className={cn(inputCls(errors.projectType), "appearance-none bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E\")] bg-[position:right_1rem_center] bg-no-repeat pr-10", !values.projectType && "text-subtle")} aria-invalid={!!errors.projectType} aria-describedby={errors.projectType ? "projectType-error" : undefined} required>
                   <option value="" disabled>Select a project type</option>
                   {projectTypes.map((t) => (
                     <option key={t} value={t}>{t}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field id="budget" label="Budget range" error={errors.budget} required>
-                <select id="budget" name="budget" value={values.budget} onChange={update("budget")} className={cn(inputCls(errors.budget), "appearance-none bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E\")] bg-[position:right_1rem_center] bg-no-repeat pr-10", !values.budget && "text-subtle")} aria-invalid={!!errors.budget} aria-describedby={errors.budget ? "budget-error" : undefined} required>
-                  <option value="" disabled>Select a budget</option>
-                  {budgetRanges.map((b) => (
-                    <option key={b} value={b}>{b}</option>
                   ))}
                 </select>
               </Field>

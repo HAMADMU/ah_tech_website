@@ -36,8 +36,6 @@ src/
     layout.tsx              Root layout, fonts, global metadata, JSON-LD, skip link
     page.tsx                Homepage
     services/page.tsx       Services (anchor sections per service)
-    work/page.tsx           Portfolio with category filter
-    work/[slug]/page.tsx    Sample project detail pages (statically generated)
     about/page.tsx          Story, founders, values
     contact/page.tsx        Contact page
     api/contact/route.ts    Contact form endpoint
@@ -45,14 +43,13 @@ src/
     globals.css             Tailwind + design tokens
   components/
     layout/                 Header (with mobile menu), Footer
-    sections/               Hero, HeroVisual, ServicesOverview, FeaturedWork, WhyUs,
-                            Process, Testimonials, FAQ, CTA, PageHeader, TechMarquee
-    work/                   ProjectCard, ProjectVisual (code-drawn mockups), WorkGrid
+    sections/               Hero, HeroVisual, ServicesOverview, WhyUs,
+                            Process, FAQ, CTA, PageHeader, TechMarquee
     ui/                     Button, Logo, Reveal, SectionHeading, MotionProvider
     ContactForm.tsx
   lib/
     site.ts                 Brand config: name, email, phone, founders, socials
-    data.ts                 All copy: services, prices, projects, process, FAQs, testimonials
+    data.ts                 All copy: services, process, FAQs
     contact.ts              Shared validation (browser + server)
     cn.ts
 ```
@@ -84,21 +81,15 @@ optimisation. Every build is responsive (covered as an included feature and in t
    follow the text colour, so it works on both themes). Ready-made files are in `public/brand/`:
    `ah-tech-mark-light.svg` / `ah-tech-logo-light.png` for light backgrounds, `ah-tech-mark-dark.svg` /
    `ah-tech-logo-dark.png` for dark backgrounds (transparent PNGs), plus versions on white and navy and an app icon.
-4. **Copy, prices, FAQs** → `src/lib/data.ts`.
+4. **Copy, FAQs** → `src/lib/data.ts`.
 5. **Social sharing image** → `src/app/opengraph-image.tsx`.
 6. **Site URL** → set `NEXT_PUBLIC_SITE_URL` (used for canonical URLs, sitemap and Open Graph).
 
 ## Before launch: placeholders to replace
 
-- **Testimonials** (`testimonials` in `data.ts`) are clearly marked placeholders, and the section shows a
-  "Placeholder testimonials" label. Replace with real, permissioned client quotes and then remove the label in
-  `src/components/sections/Testimonials.tsx`.
-- **Portfolio projects** are sample/concept work and are labelled "Sample project" throughout. Swap in real case
-  studies as you complete them. To use real screenshots, replace `<ProjectVisual>` with `next/image`.
 - **Founder names, bios and photos** (`site.founders`). Photos currently show monogram placeholders in
   `src/app/about/page.tsx`.
 - **Phone number, email, location** in `site.ts`.
-- **Prices and timelines** in `data.ts` are sensible starting points for the UK market. Adjust to your pricing.
 
 ## Connecting the contact form
 
@@ -146,3 +137,6 @@ Works out of the box on **Vercel** (import the repo, add env vars, deploy). It a
 - Every page is statically pre-rendered; fonts are self-hosted; icons and animation imports are tree-shaken;
   portfolio visuals are pure CSS, so there are no heavy images.
 - Security headers are set in `next.config.ts`.
+
+
+No portfolio, testimonials or prices are shown yet: costs are discussed with each client on a call. Add a portfolio back once there is real client work.

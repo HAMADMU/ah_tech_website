@@ -30,7 +30,6 @@ export async function POST(request: Request) {
     email: data.email!.trim(),
     business: data.business?.trim() || "Not provided",
     projectType: data.projectType!,
-    budget: data.budget!,
     message: data.message!.trim(),
   };
 
@@ -69,7 +68,6 @@ function renderEmail(e: Record<string, string>) {
     ["Email", e.email],
     ["Business", e.business],
     ["Project type", e.projectType],
-    ["Budget", e.budget],
   ]
     .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#666">${k}</td><td style="padding:6px 0"><strong>${escape(v)}</strong></td></tr>`)
     .join("");

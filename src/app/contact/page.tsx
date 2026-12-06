@@ -10,14 +10,14 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell us about your project. Get a free consultation and a fixed-price quote for your new website, landing page or redesign.",
+  description: "Tell us about your project. Book a free consultation call about your new website, landing page or redesign.",
   alternates: { canonical: "/contact" },
 };
 
 const steps = [
   { title: "We reply within one working day", text: "With a few questions and times for a call." },
   { title: "Free 30-minute discovery call", text: "We learn about your goals and share initial ideas." },
-  { title: "Clear proposal & fixed quote", text: "Scope, timeline and price, with no obligation." },
+  { title: "Clear proposal", text: "Scope and timeline, with costs talked through on a call. No obligation." },
 ];
 
 export default function ContactPage() {
@@ -30,7 +30,7 @@ export default function ContactPage() {
             Let&apos;s talk about your <Accent>next website</Accent>.
           </>
         }
-        description="Tell us a little about your business and what you need. We'll come back with honest advice, ideas and a fixed-price quote."
+        description="Tell us a little about your business and what you need. We'll come back with honest advice and ideas, then arrange a call to talk it through."
       />
 
       <section className="pb-24 md:pb-32" aria-label="Contact form and details">

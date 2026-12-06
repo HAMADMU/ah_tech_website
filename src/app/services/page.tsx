@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Accessibility, CircleCheck, Clock, Gauge, Search, Smartphone, Wallet } from "lucide-react";
+import { Accessibility, CircleCheck, Clock, Gauge, Search, Smartphone } from "lucide-react";
 import { services } from "@/lib/data";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Accent } from "@/components/ui/SectionHeading";
@@ -103,16 +103,7 @@ export default function ServicesPage() {
 
                 <Reveal delay={0.1} className="lg:col-span-6">
                   <div className="rounded-[28px] border border-line bg-surface p-7 shadow-[var(--shadow)] sm:p-9">
-                    <div className="grid grid-cols-2 gap-4 border-b border-line pb-7">
-                      <div>
-                        <p className="flex items-center gap-2 text-sm font-medium text-subtle">
-                          <Wallet className="size-[18px] text-accent" strokeWidth={2} aria-hidden /> Investment
-                        </p>
-                        <p className="mt-2 font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl">
-                          {s.priceFrom.startsWith("£") ? <span className="mr-1.5 font-sans text-sm font-medium text-muted">from</span> : null}
-                          {s.priceFrom}
-                        </p>
-                      </div>
+                    <div className="border-b border-line pb-7">
                       <div>
                         <p className="flex items-center gap-2 text-sm font-medium text-subtle">
                           <Clock className="size-[18px] text-accent" strokeWidth={2} aria-hidden /> Typical timeline
@@ -140,7 +131,7 @@ export default function ServicesPage() {
       <Process />
       <CTA
         title={<>Not sure which service you need?</>}
-        description="Tell us where your business is today and where you want it to be. We'll recommend the right approach, with honest advice and a clear quote."
+        description="Tell us where your business is today and where you want it to be. We'll recommend the right approach, with honest advice, and we will talk costs through on a call."
       />
     </>
   );

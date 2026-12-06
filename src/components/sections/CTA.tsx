@@ -13,7 +13,7 @@ export function CTA({
       Ready to grow your business <span className="text-green">online?</span>
     </>
   ),
-  description = "Tell us about your project and we'll come back with ideas, a clear plan and a fixed quote. No pressure, no jargon.",
+  description = "Tell us about your project and we'll come back with ideas and a clear plan, then talk costs through on a call. No pressure, no jargon.",
 }: Props) {
   return (
     <section className="py-16 md:py-24" aria-labelledby="cta-heading">

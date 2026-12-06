@@ -15,7 +15,7 @@ const lines: Array<Array<{ text: string; accent?: boolean }>> = [
   [{ text: "business." }],
 ];
 
-const trust = ["Fixed-price quotes", "Launch in weeks, not months", "Work directly with the founders"];
+const trust = ["Free consultation call", "Launch in weeks, not months", "Work directly with the founders"];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -86,8 +86,8 @@ export function Hero() {
               <ButtonLink href="/contact" size="lg" className="w-full sm:w-auto">
                 Start your project
               </ButtonLink>
-              <ButtonLink href="/work" size="lg" variant="secondary" arrow={false} className="w-full sm:w-auto">
-                See our work
+              <ButtonLink href="/services" size="lg" variant="secondary" arrow={false} className="w-full sm:w-auto">
+                Our services
               </ButtonLink>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted lg:justify-end">
