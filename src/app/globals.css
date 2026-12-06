@@ -5,18 +5,18 @@
 
 /* ---------------------------------------------------------------
    Colour system: 60-30-10
-   60%  Studio White  #FAFAFA  page ground and open space
+   60%  Warm Cream    #FAF7F2  page ground and open space
         Pure White    #FFFFFF  cards on the ground, 1px #E5E7EB border
    30%  Carbon Ink    #111827  headings, body copy, nav, dividers, dark banners
         Muted Slate   #4B5563  secondary subheadings and metadata only
    10%  Electric Indigo #4F46E5  primary CTAs, active nav, live badges, key highlights
         Indigo hover  #4338CA, text on indigo #FFFFFF
-   Contrast (WCAG AA): ink on white 17.7:1, slate on #FAFAFA 7.2:1,
-   white on indigo 6.3:1, white on #4338CA 7.9:1, indigo text on #FAFAFA 6.0:1.
+   Contrast (WCAG AA): ink on white 17.7:1, slate on #FAF7F2 7.0:1,
+   white on indigo 6.3:1, white on #4338CA 7.9:1, indigo text on #FAF7F2 5.8:1.
 ---------------------------------------------------------------- */
 :root {
   /* Palette */
-  --studio-white: #fafafa;
+  --warm-cream: #faf7f2;
   --pure-white: #ffffff;
   --border-gray: #e5e7eb;
   --carbon-ink: #111827;
@@ -25,10 +25,10 @@
   --indigo-hover: #4338ca;
 
   /* Roles (light theme) */
-  --bg: var(--studio-white);
-  --bg-2: #f4f4f5; /* alternate sections, a whisper off the base */
+  --bg: var(--warm-cream);
+  --bg-2: #f4efe6; /* alternate sections, a warm step down from the base */
   --surface: var(--pure-white); /* cards on the base */
-  --surface-2: #f3f4f6; /* wells, inputs */
+  --surface-2: #f6f2eb; /* wells, inputs */
   --fg: var(--carbon-ink);
   --heading: var(--carbon-ink);
   --muted: var(--carbon-ink); /* body copy */
@@ -55,8 +55,8 @@
   --bg-2: #0d1321;
   --surface: #1f2937;
   --surface-2: #273244;
-  --fg: var(--studio-white);
-  --heading: var(--studio-white);
+  --fg: var(--warm-cream);
+  --heading: var(--warm-cream);
   --muted: #e5e7eb;
   --subtle: #9ca3af;
   --line: rgb(255 255 255 / 0.1);
