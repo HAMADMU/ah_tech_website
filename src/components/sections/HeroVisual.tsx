@@ -42,7 +42,7 @@ export function HeroVisual() {
 
 function BrowserWindow() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_40px_120px_-30px_rgba(5,5,5,0.55)] md:rounded-[22px]">
+    <div className="relative overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_80px_-40px_rgba(17,24,39,0.35)] md:rounded-[22px]">
       {/* Chrome */}
       <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-3">
         <div className="flex gap-1.5">
@@ -51,31 +51,31 @@ function BrowserWindow() {
           <span className="size-2.5 rounded-full bg-line-strong" />
         </div>
         <div className="mx-auto flex h-7 w-full max-w-xs items-center justify-center gap-2 rounded-md bg-bg font-mono text-[11px] text-subtle">
-          <span className="size-1.5 rounded-full bg-green" />
+          <span className="size-1.5 rounded-full bg-indigo" />
           yourbusiness.co.uk
         </div>
         <div className="w-10" />
       </div>
 
       {/* Mini site */}
-      <div className="relative bg-[#f6f8fb] p-5 text-[#0f1b2d] sm:p-8 md:p-10">
+      <div className="relative bg-[#ffffff] p-5 text-[#111827] sm:p-8 md:p-10">
         <Stagger delay={0.9} className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="size-5 rounded-md bg-[#0f1b2d]" />
-            <span className="h-2.5 w-16 rounded-full bg-[#0f1b2d]/80" />
+            <span className="size-5 rounded-md bg-[#111827]" />
+            <span className="h-2.5 w-16 rounded-full bg-[#111827]/80" />
           </div>
           <div className="hidden gap-5 sm:flex">
             {[0, 1, 2, 3].map((i) => (
-              <span key={i} className="h-2 w-10 rounded-full bg-[#0f1b2d]/25" />
+              <span key={i} className="h-2 w-10 rounded-full bg-[#111827]/25" />
             ))}
           </div>
-          <span className="h-7 w-20 rounded-full bg-[#0f1b2d]" />
+          <span className="h-7 w-20 rounded-full bg-[#111827]" />
         </Stagger>
 
         <div className="mt-8 grid items-center gap-8 sm:mt-12 sm:grid-cols-[1.1fr_1fr]">
           <div>
             <Stagger delay={1.05}>
-              <span className="inline-block rounded-full bg-[#18243a] px-2.5 py-1 font-mono text-[9px] tracking-widest text-[#39ff14] uppercase sm:text-[10px]">
+              <span className="inline-block rounded-full bg-[#eef2ff] px-2.5 py-1 font-mono text-[9px] tracking-widest text-[#4338ca] uppercase sm:text-[10px]">
                 Consultancy · Manchester
               </span>
             </Stagger>
@@ -87,28 +87,28 @@ function BrowserWindow() {
               </p>
             </Stagger>
             <Stagger delay={1.3} className="mt-5 space-y-2">
-              <span className="block h-2 w-full max-w-xs rounded-full bg-[#0f1b2d]/15" />
-              <span className="block h-2 w-4/5 max-w-[16rem] rounded-full bg-[#0f1b2d]/15" />
+              <span className="block h-2 w-full max-w-xs rounded-full bg-[#111827]/15" />
+              <span className="block h-2 w-4/5 max-w-[16rem] rounded-full bg-[#111827]/15" />
             </Stagger>
             <Stagger delay={1.45} className="mt-6 flex gap-2">
-              <span className="flex h-9 items-center rounded-full bg-[#39ff14] px-4 text-[11px] font-semibold text-[#050505]">
+              <span className="flex h-9 items-center rounded-full bg-[#4f46e5] px-4 text-[11px] font-semibold text-white">
                 Book a call
               </span>
-              <span className="flex h-9 items-center rounded-full border border-[#0f1b2d]/20 px-4 text-[11px] font-medium">
+              <span className="flex h-9 items-center rounded-full border border-[#111827]/20 px-4 text-[11px] font-medium">
                 Our services
               </span>
             </Stagger>
           </div>
 
           <Stagger delay={1.2} className="hidden sm:block">
-            <div className="relative aspect-[4/3.4] overflow-hidden rounded-xl bg-gradient-to-br from-[#2a3b5c] via-[#18243a] to-[#0b1220]">
+            <div className="relative aspect-[4/3.4] overflow-hidden rounded-xl bg-gradient-to-br from-[#374151] via-[#1f2937] to-[#111827]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_45%)]" />
               <div className="absolute right-4 bottom-4 left-4 rounded-lg bg-white/90 p-3 backdrop-blur">
                 <div className="flex items-center gap-2">
-                  <span className="size-6 rounded-full bg-[#0f1b2d]/80" />
+                  <span className="size-6 rounded-full bg-[#111827]/80" />
                   <div className="space-y-1">
-                    <span className="block h-1.5 w-16 rounded-full bg-[#0f1b2d]/60" />
-                    <span className="block h-1.5 w-10 rounded-full bg-[#0f1b2d]/25" />
+                    <span className="block h-1.5 w-16 rounded-full bg-[#111827]/60" />
+                    <span className="block h-1.5 w-10 rounded-full bg-[#111827]/25" />
                   </div>
                 </div>
               </div>
@@ -118,11 +118,11 @@ function BrowserWindow() {
 
         <div className="mt-10 hidden grid-cols-3 gap-4 sm:grid">
           {[0, 1, 2].map((i) => (
-            <Stagger key={i} delay={1.55 + i * 0.1} className="rounded-xl border border-[#0f1b2d]/10 bg-white p-4">
-              <span className="block size-6 rounded-md bg-[#39ff14]/30" />
-              <span className="mt-3 block h-2 w-2/3 rounded-full bg-[#0f1b2d]/60" />
-              <span className="mt-2 block h-1.5 w-full rounded-full bg-[#0f1b2d]/15" />
-              <span className="mt-1.5 block h-1.5 w-4/5 rounded-full bg-[#0f1b2d]/15" />
+            <Stagger key={i} delay={1.55 + i * 0.1} className="rounded-xl border border-[#111827]/10 bg-white p-4">
+              <span className="block size-6 rounded-md bg-[#4f46e5]/15" />
+              <span className="mt-3 block h-2 w-2/3 rounded-full bg-[#111827]/60" />
+              <span className="mt-2 block h-1.5 w-full rounded-full bg-[#111827]/15" />
+              <span className="mt-1.5 block h-1.5 w-4/5 rounded-full bg-[#111827]/15" />
             </Stagger>
           ))}
         </div>
@@ -135,9 +135,9 @@ function BrowserWindow() {
           transition={{ duration: 3.2, delay: 1.4, ease: "easeInOut", times: [0, 0.4, 0.75, 1] }}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" className="drop-shadow">
-            <path d="M4 2l16 9-7 2-3 7z" fill="#050505" stroke="#39ff14" strokeWidth="1.5" />
+            <path d="M4 2l16 9-7 2-3 7z" fill="#111827" stroke="#ffffff" strokeWidth="1.5" />
           </svg>
-          <span className="absolute top-5 left-3 rounded-full whitespace-nowrap bg-[#39ff14] px-2 py-0.5 text-[10px] font-semibold text-[#050505]">AH Tech</span>
+          <span className="absolute top-5 left-3 rounded-full whitespace-nowrap bg-[#4f46e5] px-2 py-0.5 text-[10px] font-semibold text-white">AH Tech</span>
         </motion.div>
       </div>
     </div>
@@ -197,7 +197,7 @@ function PerformanceCard() {
                 cy="26"
                 r="22"
                 fill="none"
-                stroke="#39ff14"
+                stroke="#4f46e5"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -220,7 +220,7 @@ function PerformanceCard() {
 function Metric({ label }: { label: string }) {
   return (
     <p className="flex items-center gap-1.5 text-muted">
-      <span className="size-1.5 rounded-full bg-green" />
+      <span className="size-1.5 rounded-full bg-indigo" />
       {label}
     </p>
   );
@@ -231,7 +231,7 @@ function EnquiryCard() {
     <Float className="absolute top-[8%] -right-4 hidden w-64 md:block lg:-right-14" delay={2.4} y={10}>
       <div className={card}>
         <div className="flex items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-navy text-green">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-indigo-tint text-accent">
             <Bell className="size-[18px]" strokeWidth={2.25} />
           </span>
           <div>
@@ -254,7 +254,7 @@ function GrowthCard() {
       <div className={card}>
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-heading">Enquiries</p>
-          <span className="flex items-center gap-1 rounded-full bg-navy px-2 py-0.5 text-[11px] font-medium text-green">
+          <span className="flex items-center gap-1 rounded-full bg-indigo-tint px-2 py-0.5 text-[11px] font-medium text-accent">
             <TrendingUp className="size-3" /> Trending up
           </span>
         </div>
@@ -262,7 +262,7 @@ function GrowthCard() {
           {bars.map((h, i) => (
             <motion.span
               key={i}
-              className={i === bars.length - 1 ? "flex-1 rounded-sm bg-green" : "flex-1 rounded-sm bg-line-strong"}
+              className={i === bars.length - 1 ? "flex-1 rounded-sm bg-indigo" : "flex-1 rounded-sm bg-line-strong"}
               initial={{ height: 0 }}
               animate={{ height: `${h}%` }}
               transition={{ duration: 0.9, delay: 2.9 + i * 0.06, ease }}
@@ -277,16 +277,16 @@ function GrowthCard() {
 function PhoneMock() {
   return (
     <Float className="absolute -right-2 -bottom-14 hidden w-36 lg:block xl:-right-10" delay={2.2} y={12}>
-      <div className="rounded-[26px] border border-line-strong bg-[#050505] p-1.5 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]">
-        <div className="overflow-hidden rounded-[20px] bg-[#f6f8fb] p-3 text-[#0f1b2d]">
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#0f1b2d]/20" />
+      <div className="rounded-[26px] border border-line-strong bg-[#111827] p-1.5 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]">
+        <div className="overflow-hidden rounded-[20px] bg-[#ffffff] p-3 text-[#111827]">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#111827]/20" />
           <p className="text-[15px] leading-none font-semibold tracking-tight">
             Advice you can build on.
           </p>
-          <span className="mt-2 block h-1.5 w-full rounded-full bg-[#0f1b2d]/15" />
-          <span className="mt-1 block h-1.5 w-3/4 rounded-full bg-[#0f1b2d]/15" />
-          <div className="mt-3 aspect-square rounded-lg bg-gradient-to-br from-[#2a3b5c] to-[#0b1220]" />
-          <span className="mt-3 flex h-6 items-center justify-center rounded-full bg-[#39ff14] text-[8px] font-semibold text-[#050505]">
+          <span className="mt-2 block h-1.5 w-full rounded-full bg-[#111827]/15" />
+          <span className="mt-1 block h-1.5 w-3/4 rounded-full bg-[#111827]/15" />
+          <div className="mt-3 aspect-square rounded-lg bg-gradient-to-br from-[#374151] to-[#111827]" />
+          <span className="mt-3 flex h-6 items-center justify-center rounded-full bg-[#4f46e5] text-[8px] font-semibold text-white">
             Book a call
           </span>
         </div>

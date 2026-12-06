@@ -5,7 +5,7 @@ import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "./wordmarkPath";
 
 /**
  * AH Tech dot-grid mark, redrawn as vector from the supplied logo.
- * The four core dots carry the brand green; the rest follow the text colour,
+ * The four core dots carry the Electric Indigo accent; the rest follow the text colour,
  * so the mark works on both light and dark backgrounds.
  */
 const DOTS: Array<[number, number, number, "core" | "ring"]> = [
@@ -29,7 +29,7 @@ export function LogoMark({ className, mono = false }: { className?: string; mono
           r={r}
           className={cn(
             "transition-[fill,transform] duration-500",
-            role === "core" && !mono ? "fill-green" : "fill-current",
+            role === "core" && !mono ? "fill-indigo" : "fill-current",
           )}
         />
       ))}

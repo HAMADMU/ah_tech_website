@@ -21,7 +21,7 @@ export function Footer() {
             className="group mt-10 inline-flex items-center gap-3 font-display text-2xl font-bold tracking-tight text-heading transition-colors hover:text-accent sm:text-3xl"
           >
             {site.email}
-            <span className="flex size-10 items-center justify-center rounded-full bg-green text-green-ink transition-transform duration-500 ease-out-expo group-hover:rotate-45">
+            <span className="flex size-10 items-center justify-center rounded-full bg-indigo text-on-indigo transition-transform duration-500 ease-out-expo group-hover:rotate-45">
               <ArrowUpRight className="size-5" strokeWidth={2.5} aria-hidden />
             </span>
           </a>
@@ -60,7 +60,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-green hover:text-heading"
+                  className="rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-indigo hover:text-heading"
                 >
                   {s.label}
                 </a>
@@ -76,7 +76,7 @@ export function Footer() {
             © {year} {site.legalName}. All rights reserved.
           </p>
           <p className="flex items-center gap-2 font-medium text-muted">
-            <span className="size-2 animate-pulse-soft rounded-full bg-green shadow-[0_0_10px_var(--green)]" aria-hidden />
+            <span className="size-2 animate-pulse-soft rounded-full bg-indigo" aria-hidden />
             Taking on new projects
           </p>
         </div>
@@ -98,7 +98,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <li>
       <Link href={href} className="group inline-flex min-h-9 items-center gap-1.5 py-1 text-sm text-muted transition-colors hover:text-heading">
-        <span className="h-px w-0 bg-green transition-all duration-300 group-hover:w-3" aria-hidden />
+        <span className="h-px w-0 bg-indigo transition-all duration-300 group-hover:w-3" aria-hidden />
         {children}
       </Link>
     </li>

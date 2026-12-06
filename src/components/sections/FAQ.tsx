@@ -37,7 +37,7 @@ export function FAQ() {
                     <span
                       className={cn(
                         "flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo",
-                        isOpen ? "rotate-45 border-green bg-green text-green-ink" : "border-line-strong text-heading group-hover:border-green",
+                        isOpen ? "rotate-45 border-indigo bg-indigo text-on-indigo" : "border-line-strong text-heading group-hover:border-indigo",
                       )}
                     >
                       <Plus className="size-5" strokeWidth={2.25} aria-hidden />

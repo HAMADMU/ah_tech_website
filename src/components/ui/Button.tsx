@@ -11,8 +11,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-green text-green-ink shadow-[0_0_0_0_rgba(57,255,20,0)] hover:shadow-[0_0_0_5px_var(--glow),0_14px_40px_-10px_rgba(57,255,20,0.7)] hover:-translate-y-0.5",
-  secondary: "border border-line-strong bg-surface text-heading hover:border-green hover:text-heading hover:-translate-y-0.5",
+    "bg-indigo text-on-indigo hover:bg-indigo-strong hover:-translate-y-0.5",
+  secondary: "border border-line-strong bg-surface text-heading hover:border-heading hover:text-heading hover:-translate-y-0.5",
   ghost: "text-heading hover:text-accent",
 };
 
@@ -38,7 +38,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", a
         <span
           className={cn(
             "flex items-center justify-center rounded-full transition-transform duration-300 ease-out-expo group-hover/btn:rotate-45",
-            variant === "primary" ? "size-6 bg-green-ink text-green" : "size-6 bg-navy text-green",
+            variant === "primary" ? "size-6 bg-on-indigo text-indigo" : "size-6 bg-ink text-on-indigo",
           )}
           aria-hidden
         >

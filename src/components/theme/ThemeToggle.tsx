@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Light mode" : "Dark mode"}
       className={cn(
-        "group relative inline-flex size-11 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-surface text-heading transition-[border-color,box-shadow] duration-300 hover:border-green hover:shadow-[0_0_0_4px_var(--glow)]",
+        "group relative inline-flex size-11 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-surface text-heading transition-[border-color,box-shadow] duration-300 hover:border-indigo hover:shadow-[0_0_0_4px_var(--glow)]",
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           className="flex"
         >
           {isDark ? (
-            <Moon className="size-[19px] transition-colors group-hover:text-green" strokeWidth={2} aria-hidden />
+            <Moon className="size-[19px] transition-colors group-hover:text-accent" strokeWidth={2} aria-hidden />
           ) : (
             <Sun className="size-5 text-[#e8a400] transition-colors group-hover:text-accent" strokeWidth={2.2} aria-hidden />
           )}

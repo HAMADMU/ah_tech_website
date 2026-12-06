@@ -43,7 +43,7 @@ export function ServicesOverview() {
                 >
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-green transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
+                    className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-indigo transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
                   />
                   <div className="flex items-start justify-between">
                     <span className="icon-tile size-16">
@@ -55,7 +55,7 @@ export function ServicesOverview() {
                   <p className="mt-3 leading-relaxed text-muted">{s.short}</p>
                   <div className="mt-auto flex items-center justify-between pt-8">
                     <p className="text-sm font-medium text-subtle">{s.timeline}</p>
-                    <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-green group-hover:bg-green group-hover:text-green-ink">
+                    <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-indigo group-hover:bg-indigo group-hover:text-on-indigo">
                       <ArrowUpRight className="size-[18px]" strokeWidth={2.25} aria-hidden />
                     </span>
                   </div>

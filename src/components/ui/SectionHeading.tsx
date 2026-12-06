@@ -15,8 +15,8 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return (
     <p className={cn("eyebrow", className)}>
       <span className="relative flex size-2" aria-hidden>
-        <span className="absolute inset-0 rounded-full bg-green opacity-60 blur-[3px]" />
-        <span className="relative size-2 rounded-full bg-green" />
+        <span className="absolute inset-0 rounded-full bg-indigo opacity-60 blur-[3px]" />
+        <span className="relative size-2 rounded-full bg-indigo" />
       </span>
       {children}
     </p>
@@ -35,7 +35,7 @@ export function SectionHeading({ eyebrow, title, description, align = "left", cl
   );
 }
 
-/** Highlighted headline word (green in dark mode, green marker in light mode). */
+/** Highlighted headline word (Electric Indigo). */
 export function Accent({ children }: { children: ReactNode }) {
   return <span className="accent-word">{children}</span>;
 }

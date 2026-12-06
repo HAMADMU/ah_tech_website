@@ -75,8 +75,9 @@ optimisation. Every build is responsive (covered as an included feature and in t
 
 1. **Name, contact details, founders, socials** → `src/lib/site.ts`.
 2. **Colours and typography** → the tokens at the top of `src/app/globals.css`. `:root` is the light theme and
-   `[data-theme="dark"]` redefines the same tokens for dark. Brand palette: Black `#050505`, Light Navy `#18243A`,
-   Bright Green `#39FF14` (used sparingly for CTAs, hovers, highlights and small accents). Fonts are set in `src/app/layout.tsx`.
+   `[data-theme="dark"]` redefines the same tokens for dark. Colour system is 60-30-10: Studio White `#FAFAFA` (base, cards `#FFFFFF`
+   with `1px #E5E7EB` borders), Carbon Ink `#111827` (text, dividers, dark banners; slate `#4B5563` for metadata) and
+   Electric Indigo `#4F46E5` (CTAs, active nav, badges, key highlights; hover `#4338CA`). Fonts are set in `src/app/layout.tsx`.
 3. **Logo** → the dot-grid mark is drawn as vector in `src/components/ui/Logo.tsx` (the four core dots are green, the rest
    follow the text colour, so it works on both themes). Ready-made files are in `public/brand/`:
    `ah-tech-mark-light.svg` / `ah-tech-logo-light.png` for light backgrounds, `ah-tech-mark-dark.svg` /

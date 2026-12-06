@@ -90,8 +90,8 @@ export function ContactForm() {
             className="flex min-h-[540px] flex-col items-center justify-center text-center"
             role="status"
           >
-            <span className="flex size-20 items-center justify-center rounded-full bg-navy shadow-[0_0_0_8px_var(--glow)]">
-              <CircleCheck className="size-10 text-green" strokeWidth={2} aria-hidden />
+            <span className="flex size-20 items-center justify-center rounded-full bg-indigo shadow-[0_0_0_8px_var(--glow)]">
+              <CircleCheck className="size-10 text-on-indigo" strokeWidth={2} aria-hidden />
             </span>
             <h2 className="mt-8 text-4xl font-bold tracking-[-0.04em]">Thank you, message received.</h2>
             <p className="mt-3 max-w-sm leading-relaxed text-muted">
@@ -156,7 +156,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-green px-7 text-[15px] font-semibold text-green-ink transition-all hover:-translate-y-0.5 hover:shadow-[0_0_0_5px_var(--glow),0_14px_40px_-10px_rgba(57,255,20,0.7)] disabled:opacity-70 sm:w-auto"
+                className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-indigo px-7 text-[15px] font-semibold text-on-indigo transition-all hover:-translate-y-0.5 hover:bg-indigo-strong disabled:opacity-70 sm:w-auto"
               >
                 {status === "submitting" ? (
                   <>
@@ -180,7 +180,7 @@ export function ContactForm() {
 function inputCls(error?: string) {
   return cn(
     "block h-13 w-full rounded-xl border bg-surface-2 px-4 text-[15px] text-heading placeholder:text-subtle transition-[border-color,box-shadow,background-color] outline-none focus:bg-surface focus:ring-4",
-    error ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/15" : "border-line-strong focus:border-green focus:ring-[var(--glow)]",
+    error ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/15" : "border-line-strong focus:border-indigo focus:ring-[var(--glow)]",
   );
 }
 

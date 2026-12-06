@@ -42,7 +42,7 @@ export default function ServicesPage() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-heading transition-colors hover:border-green"
+                className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-heading transition-colors hover:border-indigo"
               >
                 <Icon className="size-[18px] text-accent transition-transform group-hover:-rotate-12" strokeWidth={2} aria-hidden />
                 {s.title}
@@ -92,7 +92,7 @@ export default function ServicesPage() {
                     {s.title}
                   </h2>
                   <p className="mt-6 text-lg leading-[1.7] text-muted">{s.description}</p>
-                  <p className="mt-6 border-l-2 border-green pl-4 text-[15px] leading-relaxed text-heading">
+                  <p className="mt-6 border-l-2 border-indigo pl-4 text-[15px] leading-relaxed text-heading">
                     <span className="font-semibold">Ideal for: </span>
                     <span className="text-muted">{s.idealFor}</span>
                   </p>

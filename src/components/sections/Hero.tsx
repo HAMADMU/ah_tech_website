@@ -26,7 +26,7 @@ export function Hero() {
         <DotField trackRef={ref} />
       </div>
       <div aria-hidden className="absolute -top-40 right-[-10%] -z-10 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] blur-3xl" />
-      <div aria-hidden className="absolute top-40 -left-40 -z-10 hidden h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgb(24_36_58/0.55),transparent)] blur-3xl dark:block" />
+      <div aria-hidden className="absolute top-40 -left-40 -z-10 hidden h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgb(79_70_229/0.08),transparent)] blur-3xl dark:block" />
 
       <div className="container-x">
         <motion.p
@@ -35,11 +35,11 @@ export function Hero() {
           transition={{ duration: 0.7, ease }}
           className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-surface/80 py-1.5 pr-4 pl-1.5 text-[13px] font-medium text-muted shadow-[var(--shadow)] backdrop-blur"
         >
-          <span className="rounded-full bg-navy px-2.5 py-1 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-green uppercase">New</span>
+          <span className="rounded-full bg-indigo px-2.5 py-1 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-on-indigo uppercase">New</span>
           Now booking projects for 2027
           <span className="relative flex size-2" aria-hidden>
-            <span className="absolute inset-0 animate-ping rounded-full bg-green/70" />
-            <span className="relative size-2 rounded-full bg-green" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-indigo/70" />
+            <span className="relative size-2 rounded-full bg-indigo" />
           </span>
         </motion.p>
 

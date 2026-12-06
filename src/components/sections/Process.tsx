@@ -32,11 +32,11 @@ export function Process() {
           <div aria-hidden className="absolute top-0 bottom-0 left-[27px] w-[2px] bg-line lg:top-[27px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[2px] lg:w-full">
             <motion.div
               style={{ scaleY: progress }}
-              className="h-full w-full origin-top bg-green shadow-[0_0_12px_var(--green)] lg:hidden"
+              className="h-full w-full origin-top bg-indigo lg:hidden"
             />
             <motion.div
               style={{ scaleX: progress }}
-              className="hidden h-full w-full origin-left bg-green shadow-[0_0_12px_var(--green)] lg:block"
+              className="hidden h-full w-full origin-left bg-indigo lg:block"
             />
           </div>
 

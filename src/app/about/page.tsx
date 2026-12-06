@@ -80,7 +80,7 @@ export default function AboutPage() {
             {site.founders.map((f, i) => (
               <Reveal key={f.name} delay={i * 0.1}>
                 <article className="group">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-navy">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-ink">
                     <div aria-hidden className="bg-dots absolute inset-0 opacity-80 [--dot:rgb(255_255_255/0.12)] transition-transform duration-1000 ease-out-expo group-hover:scale-110" />
                     <div
                       aria-hidden
@@ -88,13 +88,13 @@ export default function AboutPage() {
                       style={{
                         background:
                           i === 0
-                            ? "radial-gradient(circle at 25% 25%, rgba(57,255,20,0.22), transparent 55%)"
-                            : "radial-gradient(circle at 75% 25%, rgba(57,255,20,0.22), transparent 55%)",
+                            ? "radial-gradient(circle at 25% 25%, rgba(79,70,229,0.22), transparent 55%)"
+                            : "radial-gradient(circle at 75% 25%, rgba(79,70,229,0.22), transparent 55%)",
                       }}
                     />
                     <span aria-hidden className="absolute inset-0 flex items-center justify-center font-display text-[8rem] font-bold leading-none tracking-tight text-white md:text-[10rem]">
                       {f.initials}
-                      <span className="text-green">.</span>
+                      <span className="text-indigo-soft">.</span>
                     </span>
                     <span className="absolute bottom-5 left-5 rounded-full bg-black/40 px-3 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur">
                       Photo placeholder
@@ -139,7 +139,7 @@ export default function AboutPage() {
       <CTA
         title={
           <>
-            Let&apos;s build something <span className="text-green">remarkable</span> together.
+            Let&apos;s build something <span className="text-indigo-soft">remarkable</span> together.
           </>
         }
       />

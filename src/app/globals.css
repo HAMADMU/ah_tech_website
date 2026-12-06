@@ -4,48 +4,70 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------------------------------------------------------------
-   Brand tokens. Light theme is the base; dark redefines the same
-   tokens. Brand: Black #050505 · Light Navy #18243A · Green #39FF14
+   Colour system: 60-30-10
+   60%  Studio White  #FAFAFA  page ground and open space
+        Pure White    #FFFFFF  cards on the ground, 1px #E5E7EB border
+   30%  Carbon Ink    #111827  headings, body copy, nav, dividers, dark banners
+        Muted Slate   #4B5563  secondary subheadings and metadata only
+   10%  Electric Indigo #4F46E5  primary CTAs, active nav, live badges, key highlights
+        Indigo hover  #4338CA, text on indigo #FFFFFF
+   Contrast (WCAG AA): ink on white 17.7:1, slate on #FAFAFA 7.2:1,
+   white on indigo 6.3:1, white on #4338CA 7.9:1, indigo text on #FAFAFA 6.0:1.
 ---------------------------------------------------------------- */
 :root {
-  --bg: #e9e8db; /* warm cream page ground (from the logo's background) */
-  --bg-2: #dedcca; /* alternate sections */
-  --surface: #f3f2e8; /* raised panels */
-  --surface-2: #e2e0d1; /* wells, inputs */
-  --fg: #050505;
-  --heading: #050505;
-  --muted: #1c2230;
-  --subtle: #333b4a;
-  --line: rgb(5 5 5 / 0.13);
-  --line-strong: rgb(5 5 5 / 0.24);
-  --navy: #18243a;
-  --navy-deep: #101a2c;
-  --green: #39ff14;
-  --green-ink: #050505; /* text on green */
-  --accent-text: #0b5c00; /* green used as text/icon on light grounds */
-  --glow: rgb(57 255 20 / 0.08);
-  --shadow: 0 1px 2px rgb(11 20 36 / 0.04), 0 12px 40px -12px rgb(11 20 36 / 0.14);
-  --dot: rgb(5 5 5 / 0.16);
+  /* Palette */
+  --studio-white: #fafafa;
+  --pure-white: #ffffff;
+  --border-gray: #e5e7eb;
+  --carbon-ink: #111827;
+  --muted-slate: #4b5563;
+  --electric-indigo: #4f46e5;
+  --indigo-hover: #4338ca;
+
+  /* Roles (light theme) */
+  --bg: var(--studio-white);
+  --bg-2: #f4f4f5; /* alternate sections, a whisper off the base */
+  --surface: var(--pure-white); /* cards on the base */
+  --surface-2: #f3f4f6; /* wells, inputs */
+  --fg: var(--carbon-ink);
+  --heading: var(--carbon-ink);
+  --muted: var(--carbon-ink); /* body copy */
+  --subtle: var(--muted-slate); /* metadata, secondary subheads */
+  --line: var(--border-gray);
+  --line-strong: #d1d5db;
+  --ink: var(--carbon-ink); /* dark banners and chips */
+  --ink-deep: #0b1120;
+  --indigo: var(--electric-indigo);
+  --indigo-strong: var(--indigo-hover);
+  --on-indigo: var(--pure-white);
+  --indigo-tint: #eef2ff; /* soft indigo ground for icon tiles */
+  --indigo-soft: #a5b4fc; /* indigo text on dark ink grounds (8.9:1) */
+  --accent-text: var(--electric-indigo);
+  --glow: rgb(79 70 229 / 0.14);
+  --shadow: none; /* crisp borders instead of drop shadows */
+  --dot: rgb(17 24 39 / 0.1);
   color-scheme: light;
 }
 
+/* Dark theme (after sunset): Carbon Ink becomes the ground, same indigo accent. */
 [data-theme="dark"] {
-  --bg: #050505;
-  --bg-2: #18243a;
-  --surface: #0c121d;
-  --surface-2: #131c2c;
-  --fg: #ffffff;
-  --heading: #ffffff;
-  --muted: #a7b1c4;
-  --subtle: #7d889c;
-  --line: rgb(255 255 255 / 0.09);
-  --line-strong: rgb(255 255 255 / 0.17);
-  --navy: #18243a;
-  --navy-deep: #0f1828;
-  --accent-text: #39ff14;
-  --glow: rgb(57 255 20 / 0.22);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.9);
-  --dot: rgb(255 255 255 / 0.14);
+  --bg: var(--carbon-ink);
+  --bg-2: #0d1321;
+  --surface: #1f2937;
+  --surface-2: #273244;
+  --fg: var(--studio-white);
+  --heading: var(--studio-white);
+  --muted: #e5e7eb;
+  --subtle: #9ca3af;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --ink: #1f2937;
+  --ink-deep: #0b1120;
+  --indigo-tint: rgb(79 70 229 / 0.2);
+  --accent-text: var(--indigo-soft);
+  --glow: rgb(79 70 229 / 0.3);
+  --shadow: none;
+  --dot: rgb(255 255 255 / 0.08);
   color-scheme: dark;
 }
 
@@ -60,10 +82,13 @@
   --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-navy: var(--navy);
-  --color-navy-deep: var(--navy-deep);
-  --color-green: var(--green);
-  --color-green-ink: var(--green-ink);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-indigo: var(--indigo);
+  --color-indigo-strong: var(--indigo-strong);
+  --color-on-indigo: var(--on-indigo);
+  --color-indigo-tint: var(--indigo-tint);
+  --color-indigo-soft: var(--indigo-soft);
   --color-accent: var(--accent-text);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -112,11 +137,11 @@
     color: var(--heading);
   }
   ::selection {
-    background: var(--green);
-    color: var(--green-ink);
+    background: var(--indigo);
+    color: var(--on-indigo);
   }
   :focus-visible {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--indigo);
     outline-offset: 3px;
     border-radius: 8px;
   }
@@ -148,53 +173,36 @@
     background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
     background-size: 26px 26px;
   }
-  /* Green highlight bar behind a headline word */
+  /* Soft indigo highlight bar behind a headline word */
   .mark-green {
     background: linear-gradient(transparent 62%, var(--glow) 62%, var(--glow) 92%, transparent 92%);
   }
-  /* Icon tile: navy ground, green glyph, in both themes */
+  /* Icon tile: soft indigo ground, indigo glyph, hairline border */
   .icon-tile {
-    @apply relative flex shrink-0 items-center justify-center rounded-2xl text-green transition-transform duration-500 ease-out-expo;
-    background: linear-gradient(145deg, #1e2d47, var(--navy) 55%, #111a2b);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 10px 30px -12px rgb(16 26 44 / 0.6);
+    @apply relative flex shrink-0 items-center justify-center rounded-2xl text-accent transition-transform duration-500 ease-out-expo;
+    background: var(--indigo-tint);
+    box-shadow: inset 0 0 0 1px rgb(79 70 229 / 0.12);
   }
   .icon-tile::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: 0 0 0 1px rgb(57 255 20 / 0);
+    box-shadow: 0 0 0 1px rgb(79 70 229 / 0);
     transition: box-shadow 0.5s var(--ease-out-expo);
-  }
-  [data-theme="dark"] .icon-tile {
-    background: linear-gradient(145deg, #1d2c47, #0b111c);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 10px 30px -12px rgb(0 0 0 / 0.8);
   }
   .group:hover .icon-tile {
     transform: translateY(-2px) rotate(-4deg);
   }
   .group:hover .icon-tile::after {
-    box-shadow: 0 0 0 1px rgb(57 255 20 / 0.45), 0 0 28px -4px rgb(57 255 20 / 0.45);
+    box-shadow: 0 0 0 1px var(--indigo);
   }
 }
 
-/* Highlighted headline word: green text in dark, green marker in light */
+/* Highlighted headline word: Electric Indigo text (a key highlight, used sparingly) */
 @layer components {
   .accent-word {
-    color: var(--heading);
-    /* Solid highlighter block behind the word, so the letters stay fully legible */
-    /* Inset from the top so it never covers descenders on the line above */
-    background-image: linear-gradient(transparent 20%, var(--green) 20%, var(--green) 96%, transparent 96%);
-    background-repeat: no-repeat;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    padding-inline: 0.1em;
-  }
-  [data-theme="dark"] .accent-word {
-    color: var(--green);
-    background-image: none;
-    padding-inline: 0;
-    text-shadow: 0 0 40px rgb(57 255 20 / 0.35);
+    color: var(--accent-text);
   }
 }
 

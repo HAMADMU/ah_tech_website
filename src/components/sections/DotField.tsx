@@ -4,7 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 
 /**
  * Interactive dot grid inspired by the AH Tech logo mark.
- * Dots swell and glow green around the pointer, with a slow ambient ripple.
+ * Dots swell and glow indigo around the pointer, with a slow ambient ripple.
  * Draws one static frame when the visitor prefers reduced motion.
  */
 export function DotField({ trackRef, spacing = 30 }: { trackRef: RefObject<HTMLElement | null>; spacing?: number }) {
@@ -52,7 +52,7 @@ export function DotField({ trackRef, spacing = 30 }: { trackRef: RefObject<HTMLE
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
           if (near > 0.04) {
-            ctx.fillStyle = `rgba(57,255,20,${(0.25 + near * 0.75).toFixed(3)})`;
+            ctx.fillStyle = `rgba(79,70,229,${(0.25 + near * 0.75).toFixed(3)})`;
           } else {
             ctx.fillStyle = dotColor;
           }

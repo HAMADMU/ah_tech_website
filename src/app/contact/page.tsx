@@ -72,7 +72,7 @@ export default function ContactPage() {
                 ].map(({ icon: Icon, label, value, href }) => {
                   const inner = (
                     <>
-                      <span className="flex size-10 items-center justify-center rounded-xl bg-navy text-green">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-tint text-accent">
                         <Icon className="size-5" strokeWidth={2} aria-hidden />
                       </span>
                       <span>

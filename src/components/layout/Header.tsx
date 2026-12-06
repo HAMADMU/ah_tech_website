@@ -59,12 +59,12 @@ export function Header() {
                     {isActive(item.href) && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-navy"
+                        className="absolute inset-0 -z-10 rounded-full bg-indigo"
                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                       />
                     )}
                     {item.label}
-                    {isActive(item.href) && <span className="ml-1.5 inline-block size-1.5 rounded-full bg-green align-middle" aria-hidden />}
+                    {isActive(item.href) && <span className="ml-1.5 inline-block size-1.5 rounded-full bg-on-indigo align-middle" aria-hidden />}
                   </Link>
                 </li>
               ))}
@@ -119,7 +119,7 @@ export function Header() {
                         <span className="font-mono text-xs font-medium text-subtle">0{i + 1}</span>
                         {item.label}
                       </span>
-                      <span className="flex size-10 items-center justify-center rounded-full bg-navy text-green transition-transform group-hover:rotate-45">
+                      <span className="flex size-10 items-center justify-center rounded-full bg-indigo-tint text-accent transition-transform group-hover:rotate-45">
                         <ArrowUpRight className="size-5" strokeWidth={2.25} aria-hidden />
                       </span>
                     </Link>
