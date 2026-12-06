@@ -31,7 +31,7 @@ export const site = {
   ],
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/albakriandhamad/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/albakri-and-hamad-tech/" },
   ],
 } as const;
 
