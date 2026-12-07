@@ -58,7 +58,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal>
               <p>
-                So we started {site.name}. A design-led partner combined with an engineering-led partner, working directly with
+                So we started {site.name}. An AI and data science mind combined with an engineering mind, working directly with
                 every client. No middlemen, no templates, no shortcuts. Just thoughtful strategy, beautiful design and rock-solid
                 code, delivered by the people who actually make it.
               </p>

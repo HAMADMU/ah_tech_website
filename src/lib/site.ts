@@ -17,16 +17,16 @@ export const site = {
   founded: 2026,
   founders: [
     {
-      name: "Founder One",
-      initials: "A",
-      role: "Co-founder · Design & Strategy",
-      bio: "Leads brand, UX and visual design. Obsessed with typography, clear messaging and the small details that make a site feel expensive.",
+      name: "Abdulrahim Albakri",
+      initials: "AA",
+      role: "Co-founder · AI & Data Science student, Manchester Metropolitan University",
+      bio: "Driven by technology and innovation, with a focus on creating thoughtful digital experiences that combine functionality, performance and modern design. Having developed a predictive modelling project using Python to analyse financial data, I bring an analytical mindset and a passion for development to building impactful digital solutions that help businesses grow.",
     },
     {
-      name: "Founder Two",
-      initials: "H",
-      role: "Co-founder · Engineering",
-      bio: "Leads development and performance. Builds fast, accessible, search-friendly sites on a modern stack that scales with your business.",
+      name: "Mugtaba Hamad",
+      initials: "MH",
+      role: "Co-founder · Electrical & Electronic Engineering graduate, University of Manchester",
+      bio: "Focused on power systems and the transition to net zero. My dissertation used Python to predict instability in a renewable-heavy power grid, and I've worked on site installing and inspecting building safety systems. I chose electrical engineering because I want to help build reliable, sustainable energy systems.",
     },
   ],
   socials: [

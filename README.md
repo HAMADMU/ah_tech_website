@@ -88,7 +88,7 @@ optimisation. Every build is responsive (covered as an included feature and in t
 
 ## Before launch: placeholders to replace
 
-- **Founder names, bios and photos** (`site.founders`). Photos currently show monogram placeholders in
+- **Founder photos** (`site.founders`; names and bios are real). Photos currently show monogram placeholders in
   `src/app/about/page.tsx`.
 - **Phone number, email, location** in `site.ts`.
 
