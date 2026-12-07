@@ -26,7 +26,7 @@ export const site = {
       name: "Mugtaba Hamad",
       initials: "MH",
       role: "Co-founder · Electrical & Electronic Engineering graduate, University of Manchester",
-      bio: "Focused on power systems and the transition to net zero. My dissertation used Python to predict instability in a renewable-heavy power grid, and I've worked on site installing and inspecting building safety systems. I chose electrical engineering because I want to help build reliable, sustainable energy systems.",
+      bio: "Built a machine learning model that predicts instability in power grids with high levels of renewable energy. I bring an engineer's approach to every website: breaking problems down, fixing issues at the root, and checking work carefully before it goes live. Beyond web projects, I'm driven by the goal of reaching net zero, and I want to use technology to help build a cleaner, more sustainable future.",
     },
   ],
   socials: [
