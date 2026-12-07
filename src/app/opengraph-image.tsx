@@ -31,7 +31,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>Websites that win</div>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4, lineHeight: 1.1, color: "#4f46e5" }}>you business.</div>
-          <div style={{ marginTop: 28, fontSize: 30, color: "#4b5563" }}>Business websites · Landing pages · Redesigns · Custom development</div>
+          <div style={{ marginTop: 28, fontSize: 30, color: "#4b5563" }}>Business websites · Corporate websites · Redesigns · Optimisation</div>
         </div>
       </div>
     ),

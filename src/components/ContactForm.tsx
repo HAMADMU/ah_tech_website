@@ -16,9 +16,7 @@ const initial: ContactPayload = { name: "", email: "", business: "", projectType
 const typeFromService: Record<string, string> = {
   "Business Websites": "Business website",
   "Corporate Websites": "Corporate website",
-  "Landing Pages": "Landing page",
   "Website Redesigns": "Website redesign",
-  "Custom Web Development": "Custom web development",
   "Website Optimisation": "Website optimisation",
 };
 

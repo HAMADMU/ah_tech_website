@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell us about your project. Book a free consultation call about your new website, landing page or redesign.",
+  description: "Tell us about your project. Book a free consultation call about your new website or redesign.",
   alternates: { canonical: "/contact" },
 };
 

@@ -18,7 +18,7 @@ export function ServicesOverview() {
                 Everything you need to <Accent>stand out</Accent> online.
               </span>
             }
-            description="From a sharp landing page to a full corporate site, we handle strategy, design, development and launch, so you can focus on running your business."
+            description="From a first business website to a full corporate site or a redesign, we handle strategy, design, development and launch, so you can focus on running your business."
           />
           <Reveal delay={0.1} className="shrink-0">
             <ButtonLink href="/services" variant="secondary">
@@ -27,14 +27,14 @@ export function ServicesOverview() {
           </Reveal>
         </div>
 
-        <ul className="mt-16 grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-2">
           {services.map((s, i) => {
             const Icon = serviceIcons[s.id];
             return (
               <Reveal
                 as="li"
                 key={s.id}
-                delay={(i % 3) * 0.07}
+                delay={(i % 2) * 0.07}
                 className="-mt-px -ml-px border-t border-l border-line"
               >
                 <Link

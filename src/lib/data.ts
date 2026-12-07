@@ -3,7 +3,7 @@
  * Components read from this file so content and layout stay separate.
  */
 
-export type ServiceId = "business" | "corporate" | "landing" | "redesign" | "custom" | "optimisation";
+export type ServiceId = "business" | "corporate" | "redesign" | "optimisation";
 
 export type Service = {
   id: ServiceId;
@@ -51,23 +51,6 @@ export const services: Service[] = [
     timeline: "5–8 weeks",
   },
   {
-    id: "landing",
-    title: "Landing Pages",
-    short: "Focused, high-converting pages for launches, campaigns and paid advertising.",
-    description:
-      "A single page with a single goal. We craft persuasive, lightning-fast landing pages for product launches, ad campaigns and lead generation, built to be tested and improved over time.",
-    deliverables: [
-      "Conversion-led page structure",
-      "Persuasive copy framework",
-      "Lead capture & CRM hookup",
-      "Analytics & event tracking",
-      "A/B test ready",
-      "Delivered in as little as 10 days",
-    ],
-    idealFor: "Campaigns, product launches, events and paid ad traffic.",
-    timeline: "1–2 weeks",
-  },
-  {
     id: "redesign",
     title: "Website Redesigns",
     short: "Turn a dated, slow or underperforming site into a modern asset that actually performs.",
@@ -83,23 +66,6 @@ export const services: Service[] = [
     ],
     idealFor: "Established businesses whose website no longer reflects their quality.",
     timeline: "4–6 weeks",
-  },
-  {
-    id: "custom",
-    title: "Custom Web Development",
-    short: "Booking systems, client portals, integrations and web apps built around how you work.",
-    description:
-      "When off-the-shelf tools don't fit, we build them. From booking flows and client portals to API integrations and internal dashboards, we create reliable, maintainable software that saves time and unlocks growth.",
-    deliverables: [
-      "Discovery & technical planning",
-      "Custom features & dashboards",
-      "Third-party API integrations",
-      "Secure authentication",
-      "Scalable cloud hosting",
-      "Ongoing support options",
-    ],
-    idealFor: "Businesses with unique workflows, bookings or data needs.",
-    timeline: "Scoped per project",
   },
   {
     id: "optimisation",
@@ -185,7 +151,7 @@ export const faqs = [
   },
   {
     q: "How long will it take?",
-    a: "Landing pages can launch in as little as 10 days. A typical business website takes 3–5 weeks and a corporate website 5–8 weeks, depending on scope and content.",
+    a: "A typical business website takes 3–5 weeks and a corporate website 5–8 weeks, depending on scope and content.",
   },
   {
     q: "Will my website work on phones and tablets?",
@@ -208,9 +174,7 @@ export const faqs = [
 export const capabilities = [
   "Business websites",
   "Corporate websites",
-  "Landing pages",
   "Website redesigns",
-  "Custom web development",
   "Responsive design",
   "Website optimisation",
   "Technical SEO",
@@ -219,9 +183,7 @@ export const capabilities = [
 export const projectTypes = [
   "Business website",
   "Corporate website",
-  "Landing page",
   "Website redesign",
-  "Custom web development",
   "Website optimisation",
   "Not sure yet",
 ] as const;

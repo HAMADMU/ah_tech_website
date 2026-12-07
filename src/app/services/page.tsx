@@ -12,7 +12,7 @@ import { CTA } from "@/components/sections/CTA";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Business websites, corporate websites, landing pages, website redesigns, custom web development and website optimisation for growing businesses.",
+    "Business websites, corporate websites, website redesigns and website optimisation for growing businesses.",
   alternates: { canonical: "/services" },
 };
 
@@ -33,7 +33,7 @@ export default function ServicesPage() {
             Websites built to <Accent>work as hard</Accent> as you do.
           </>
         }
-        description="Whether you need your first professional website, a corporate presence, a campaign landing page or a faster version of the site you already have, every project is designed around one thing: growing your business."
+        description="Whether you need your first professional website, a corporate presence, a redesign or a faster version of the site you already have, every project is designed around one thing: growing your business."
       >
         <nav aria-label="Services on this page" className="flex flex-wrap gap-2">
           {services.map((s) => {

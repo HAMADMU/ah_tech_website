@@ -68,7 +68,7 @@ src/
 
 ## Services
 
-Business websites, corporate websites, landing pages, website redesigns, custom web development and website
+Business websites, corporate websites, website redesigns and website
 optimisation. Every build is responsive (covered as an included feature and in the FAQ). Edit them in `data.ts`.
 
 ## Customising the brand

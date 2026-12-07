@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     "business websites",
     "corporate websites",
     "website redesign",
-    "landing pages",
     "website optimisation",
     "UK web design",
   ],
@@ -63,7 +62,7 @@ const organizationJsonLd = {
   email: site.email,
   areaServed: "GB",
   address: { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },
-  serviceType: ["Web design", "Website development", "Corporate websites", "Landing pages", "Website redesign", "Website optimisation"],
+  serviceType: ["Web design", "Website development", "Corporate websites", "Website redesign", "Website optimisation"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

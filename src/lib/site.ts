@@ -8,7 +8,7 @@ export const site = {
   legalName: "AH Tech Ltd",
   tagline: "Websites that win business.",
   description:
-    "AH Tech is a founder-led web studio designing and building fast, premium business websites, landing pages and custom web solutions that turn visitors into clients.",
+    "AH Tech is a founder-led web studio designing and building fast, premium business and corporate websites that turn visitors into clients.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ahtech.co.uk",
   email: "albakriandhamad@gmail.com",
   phone: "+44 (0)161 000 0000",
