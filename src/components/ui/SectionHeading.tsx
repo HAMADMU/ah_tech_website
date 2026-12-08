@@ -23,10 +23,10 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function SectionHeading({ eyebrow, title, description, align = "left", className, as: Tag = "h2" }: Props) {
   return (
     <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <Eyebrow className={cn("mb-6", align === "center" && "justify-center")}>{eyebrow}</Eyebrow>}
       <Tag className="text-h2 font-bold text-balance">{title}</Tag>
       {description && (
         <p className={cn("mt-6 text-lg leading-[1.7] text-muted text-pretty", align === "center" && "mx-auto max-w-2xl")}>{description}</p>

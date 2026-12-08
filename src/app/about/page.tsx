@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Eye, Lightbulb, Ruler, Sprout } from "lucide-react";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { Accent, Eyebrow, SectionHeading } from "@/components/ui/SectionHeading";
+import { Accent, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { LogoMark } from "@/components/ui/Logo";
 import { CTA } from "@/components/sections/CTA";
@@ -37,9 +37,9 @@ export default function AboutPage() {
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <Eyebrow>
-                <span id="story-heading">Our story</span>
-              </Eyebrow>
+              <h2 id="story-heading" className="font-display text-2xl font-bold tracking-[-0.02em]">
+                Our story
+              </h2>
               <LogoMark className="mt-10 hidden size-40 text-heading lg:block" />
             </div>
           </div>
@@ -95,9 +95,6 @@ export default function AboutPage() {
                     <span aria-hidden className="absolute inset-0 flex items-center justify-center font-display text-[8rem] font-bold leading-none tracking-tight text-white md:text-[10rem]">
                       {f.initials}
                       <span className="text-indigo-soft">.</span>
-                    </span>
-                    <span className="absolute bottom-5 left-5 rounded-full bg-black/40 px-3 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur">
-                      Photo placeholder
                     </span>
                   </div>
                   <h3 className="mt-7 text-3xl font-bold tracking-[-0.03em]">{f.name}</h3>

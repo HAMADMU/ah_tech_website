@@ -62,7 +62,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h2 className="eyebrow font-mono">Prefer to reach out directly?</h2>
+              <h2 className="eyebrow">Prefer to reach out directly?</h2>
               <ul className="mt-6 divide-y divide-line border-y border-line">
                 {[
                   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },

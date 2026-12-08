@@ -40,10 +40,6 @@ export function ServicesOverview() {
                   href={`/services#${s.id}`}
                   className="group relative flex h-full flex-col p-8 transition-[background-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-surface md:p-10"
                 >
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-indigo transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
-                  />
                   <div className="flex items-start justify-between">
                     <span className="icon-tile size-16">
                       <Icon className="size-8" strokeWidth={1.75} aria-hidden />

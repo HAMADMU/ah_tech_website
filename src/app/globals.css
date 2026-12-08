@@ -99,10 +99,10 @@
 @theme {
   --text-display: clamp(3rem, 8.4vw, 7.5rem);
   --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.055em;
+  --text-display--letter-spacing: -0.04em;
   --text-h2: clamp(2.25rem, 5vw, 4.25rem);
-  --text-h2--line-height: 1;
-  --text-h2--letter-spacing: -0.045em;
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.04em;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -140,6 +140,21 @@
     background: var(--indigo);
     color: var(--on-indigo);
   }
+  /* Browser surfaces themed from the palette */
+  html {
+    caret-color: var(--indigo);
+    scrollbar-color: var(--line-strong) var(--bg);
+    accent-color: var(--indigo);
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--subtle);
+    opacity: 1;
+  }
   :focus-visible {
     outline: 2px solid var(--indigo);
     outline-offset: 3px;
@@ -153,10 +168,11 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    /* Stop movement, keep colour and border feedback on hover and focus. */
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      transition-property: color, background-color, border-color, outline-color, opacity !important;
     }
   }
 }
@@ -165,8 +181,9 @@
   .container-x {
     @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
   }
+  /* Small inline heading (footer columns, contact side panel). Not used as a kicker above a headline. */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-[15px] font-semibold text-accent;
+    @apply inline-flex items-center gap-2.5 font-display text-base font-semibold text-heading;
   }
   /* Brand dot-grid backdrop (echoes the logo mark) */
   .bg-dots {
@@ -192,7 +209,7 @@
     transition: box-shadow 0.5s var(--ease-out-expo);
   }
   .group:hover .icon-tile {
-    transform: translateY(-2px) rotate(-4deg);
+    transform: translateY(-2px);
   }
   .group:hover .icon-tile::after {
     box-shadow: 0 0 0 1px var(--indigo);

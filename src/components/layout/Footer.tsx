@@ -57,7 +57,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-indigo hover:text-heading"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm font-medium text-muted transition-colors hover:border-indigo hover:text-heading"
                 >
                   {s.label}
                 </a>
@@ -85,8 +85,8 @@ export function Footer() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="eyebrow font-mono">{title}</h2>
-      <ul className="mt-5 space-y-1.5 break-words">{children}</ul>
+      <h2 className="eyebrow">{title}</h2>
+      <ul className="mt-4 space-y-0.5 break-words">{children}</ul>
     </div>
   );
 }
@@ -94,7 +94,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="group inline-flex min-h-9 items-center gap-1.5 py-1 text-sm text-muted transition-colors hover:text-heading">
+      <Link href={href} className="group inline-flex min-h-11 items-center gap-1.5 py-1 text-[15px] text-muted transition-colors hover:text-heading">
         <span className="h-px w-0 bg-indigo transition-all duration-300 group-hover:w-3" aria-hidden />
         {children}
       </Link>
