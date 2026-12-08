@@ -38,7 +38,7 @@ export function ServicesOverview() {
               >
                 <Link
                   href={`/services#${s.id}`}
-                  className="group relative flex h-full flex-col p-8 transition-[background-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-surface md:p-10"
+                  className="group relative flex h-full flex-col p-8 transition-[background-color,transform,translate,scale,rotate] duration-200 ease-out-ui hover:-translate-y-0.5 active:translate-y-0 hover:bg-surface md:p-10"
                 >
                   <div className="flex items-start justify-between">
                     <span className="icon-tile size-16">
@@ -49,7 +49,7 @@ export function ServicesOverview() {
                   <p className="mt-3 leading-relaxed text-muted">{s.short}</p>
                   <div className="mt-auto flex items-center justify-between pt-8">
                     <p className="text-sm font-medium text-subtle">Typical timeline: {s.timeline}</p>
-                    <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-indigo group-hover:bg-indigo group-hover:text-on-indigo">
+                    <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-[transform,translate,scale,rotate,background-color,border-color,color] duration-200 ease-out-ui group-hover:rotate-45 group-hover:border-indigo group-hover:bg-indigo group-hover:text-on-indigo">
                       <ArrowUpRight className="size-[18px]" strokeWidth={2.25} aria-hidden />
                     </span>
                   </div>

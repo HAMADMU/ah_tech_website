@@ -37,7 +37,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "border-b transition-[background-color,border-color,backdrop-filter] duration-500",
+          "border-b transition-[background-color,border-color,backdrop-filter] duration-200",
           scrolled || open ? "border-line bg-bg/80 backdrop-blur-xl backdrop-saturate-150" : "border-transparent",
         )}
       >
@@ -60,7 +60,7 @@ export function Header() {
                       <motion.span
                         layoutId="nav-pill"
                         className="absolute inset-0 -z-10 rounded-full bg-indigo"
-                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                        transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
                       />
                     )}
                     {item.label}
@@ -79,7 +79,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface text-heading lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface text-heading transition-transform duration-150 ease-out-ui active:scale-[0.95] lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -95,9 +95,8 @@ export function Header() {
           <motion.div
             id="mobile-menu"
             initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)", transition: { duration: 0.35, ease: [0.23, 1, 0.32, 1] } }}
+            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)", transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] } }}
             className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-bg md:top-20 lg:hidden"
           >
             <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,transparent,#000)]" />
@@ -106,9 +105,9 @@ export function Header() {
                 {[{ label: "Home", href: "/" }, ...nav].map((item, i) => (
                   <motion.li
                     key={item.href}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ delay: 0.05 + i * 0.04, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
                   >
                     <Link
                       href={item.href}
@@ -118,7 +117,7 @@ export function Header() {
                       <span className="flex items-center gap-3">
                         {item.label}
                       </span>
-                      <span className="flex size-10 items-center justify-center rounded-full bg-indigo-tint text-accent transition-transform group-hover:rotate-45">
+                      <span className="flex size-10 items-center justify-center rounded-full bg-indigo-tint text-accent transition-transform duration-200 ease-out-ui group-hover:rotate-45">
                         <ArrowUpRight className="size-5" strokeWidth={2.25} aria-hidden />
                       </span>
                     </Link>

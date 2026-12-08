@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Light mode" : "Dark mode"}
       className={cn(
-        "group relative inline-flex size-11 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-surface text-heading transition-[border-color,box-shadow] duration-300 hover:border-indigo hover:shadow-[0_0_0_4px_var(--glow)]",
+        "group relative inline-flex size-11 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-surface text-heading transition-[border-color,box-shadow,transform,translate,scale,rotate] duration-150 ease-out-ui hover:border-indigo active:scale-[0.95] hover:shadow-[0_0_0_4px_var(--glow)]",
         className,
       )}
     >
@@ -25,7 +25,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           initial={{ y: 18, rotate: -90, opacity: 0 }}
           animate={{ y: 0, rotate: 0, opacity: 1 }}
           exit={{ y: -18, rotate: 90, opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
           className="flex"
         >
           {isDark ? (

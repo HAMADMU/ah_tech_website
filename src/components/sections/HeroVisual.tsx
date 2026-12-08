@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const ease = [0.23, 1, 0.32, 1] as const;
 
 /**
  * Hero illustration: the kind of site we build, shown in a browser and on a phone,
@@ -14,9 +14,9 @@ export function HeroVisual() {
   return (
     <motion.div
       aria-hidden
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, delay: 0.25, ease }}
+      initial={{ opacity: 0, y: 16, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.7, delay: 0.15, ease }}
       className="relative mx-auto max-w-[620px] sm:pb-10 lg:pb-0"
     >
       <BrowserWindow />

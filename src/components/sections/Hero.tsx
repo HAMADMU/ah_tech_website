@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { DotField } from "./DotField";
 import { HeroVisual } from "./HeroVisual";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const ease = [0.23, 1, 0.32, 1] as const;
 
 const facts = [
   "Free 30-minute first call",
@@ -20,9 +20,9 @@ function Enter({ children, delay, className }: { children: React.ReactNode; dela
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay, ease }}
+      transition={{ duration: 0.6, delay, ease }}
     >
       {children}
     </motion.div>
@@ -44,20 +44,20 @@ export function Hero() {
 
       <div className="container-x grid w-full items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <Enter delay={0.08}>
+          <Enter delay={0}>
             <h1 id="hero-heading" className="font-display text-[clamp(2.6rem,5.2vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.04em] text-balance text-heading">
               Websites for UK businesses that want more enquiries
             </h1>
           </Enter>
 
-          <Enter delay={0.18}>
+          <Enter delay={0.06}>
             <p className="mt-7 max-w-xl text-lg leading-[1.65] text-pretty text-muted md:text-xl">
               We are a two-person web design studio in Manchester. We design, build and improve business and corporate
               websites that explain what you do in a few seconds and make it easy for customers to get in touch.
             </p>
           </Enter>
 
-          <Enter delay={0.28} className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Enter delay={0.12} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact" size="lg" className="w-full sm:w-auto">
               Book a free call
             </ButtonLink>
@@ -66,7 +66,7 @@ export function Hero() {
             </ButtonLink>
           </Enter>
 
-          <Enter delay={0.36}>
+          <Enter delay={0.18}>
             <ul className="mt-9 grid gap-3 text-[15px] font-medium text-heading sm:grid-cols-1">
               {facts.map((t) => (
                 <li key={t} className="flex items-center gap-2.5">

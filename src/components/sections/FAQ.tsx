@@ -36,7 +36,7 @@ export function FAQ() {
                     {f.q}
                     <span
                       className={cn(
-                        "flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo",
+                        "flex size-10 shrink-0 items-center justify-center rounded-full border transition-[transform,translate,scale,rotate,background-color,border-color,color] duration-200 ease-out-ui",
                         isOpen ? "rotate-45 border-indigo bg-indigo text-on-indigo" : "border-line-strong text-heading group-hover:border-indigo",
                       )}
                     >
@@ -53,7 +53,7 @@ export function FAQ() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.28, ease: [0.77, 0, 0.175, 1] }}
                       className="overflow-hidden"
                     >
                       <p className="max-w-2xl pb-8 text-[17px] leading-[1.7] text-muted">{f.a}</p>
