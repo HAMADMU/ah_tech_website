@@ -45,7 +45,7 @@ export function Header() {
           <Logo />
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1 rounded-full border border-line bg-surface/70 p-1.5 shadow-[var(--shadow)] backdrop-blur">
+            <ul className="isolate flex items-center gap-1 rounded-full border border-line bg-surface p-1.5">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -116,7 +116,6 @@ export function Header() {
                       className="group flex items-center justify-between border-b border-line py-5 font-display text-4xl font-bold tracking-tight text-heading"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-mono text-xs font-medium text-subtle">0{i + 1}</span>
                         {item.label}
                       </span>
                       <span className="flex size-10 items-center justify-center rounded-full bg-indigo-tint text-accent transition-transform group-hover:rotate-45">

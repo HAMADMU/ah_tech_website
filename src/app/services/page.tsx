@@ -84,11 +84,8 @@ export default function ServicesPage() {
                     <span className="icon-tile size-20 rounded-3xl">
                       <Icon className="size-10" strokeWidth={1.6} aria-hidden />
                     </span>
-                    <span className="font-mono text-sm text-subtle">
-                      <span className="text-heading">0{i + 1}</span> / 0{services.length}
-                    </span>
                   </div>
-                  <h2 id={`${s.id}-title`} className="mt-8 text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1] font-bold tracking-[-0.045em]">
+                  <h2 id={`${s.id}-title`} className="mt-8 text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.04] font-bold tracking-[-0.04em]">
                     {s.title}
                   </h2>
                   <p className="mt-6 text-lg leading-[1.7] text-muted">{s.description}</p>

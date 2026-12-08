@@ -44,20 +44,16 @@ export function Hero() {
 
       <div className="container-x grid w-full items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <Enter delay={0}>
-            <p className="eyebrow">Web design studio in Manchester</p>
-          </Enter>
-
           <Enter delay={0.08}>
-            <h1 id="hero-heading" className="mt-5 font-display text-[clamp(2.6rem,5.2vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-heading">
+            <h1 id="hero-heading" className="font-display text-[clamp(2.6rem,5.2vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.04em] text-balance text-heading">
               Websites for UK businesses that want more enquiries
             </h1>
           </Enter>
 
           <Enter delay={0.18}>
             <p className="mt-7 max-w-xl text-lg leading-[1.65] text-pretty text-muted md:text-xl">
-              We design, build and improve business and corporate websites. Each site explains what you do in a few seconds
-              and makes it easy for customers to get in touch.
+              We are a two-person web design studio in Manchester. We design, build and improve business and corporate
+              websites that explain what you do in a few seconds and make it easy for customers to get in touch.
             </p>
           </Enter>
 

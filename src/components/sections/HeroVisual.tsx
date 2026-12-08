@@ -91,19 +91,13 @@ function LaunchChecks() {
     <div className="absolute -bottom-6 -left-3 hidden w-60 rounded-2xl border border-line-strong bg-surface p-4 shadow-[0_20px_50px_-30px_rgba(17,24,39,0.45)] sm:block lg:-left-10">
       <p className="text-[13px] font-semibold text-heading">Before launch we check</p>
       <ul className="mt-3 space-y-2">
-        {checks.map((c, i) => (
-          <motion.li
-            key={c}
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 + i * 0.12, ease }}
-            className="flex items-center gap-2 text-[12.5px] text-muted"
-          >
+        {checks.map((c) => (
+          <li key={c} className="flex items-center gap-2 text-[12.5px] text-muted">
             <span className="flex size-4 items-center justify-center rounded-full bg-indigo text-on-indigo">
               <Check className="size-2.5" strokeWidth={3.5} />
             </span>
             {c}
-          </motion.li>
+          </li>
         ))}
       </ul>
     </div>
