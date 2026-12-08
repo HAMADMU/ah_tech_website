@@ -74,7 +74,7 @@ export function Header() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <ButtonLink href="/contact" className="max-sm:hidden">
-              Start a project
+              Book a free call
             </ButtonLink>
             <button
               type="button"
@@ -128,7 +128,7 @@ export function Header() {
               </ul>
               <div className="mt-auto space-y-4 pt-10">
                 <ButtonLink href="/contact" size="lg" className="w-full">
-                  Start a project
+                  Book a free call
                 </ButtonLink>
                 <p className="flex items-center justify-center gap-2 text-sm text-muted">
                   <Mail className="size-4 text-accent" aria-hidden /> {site.email}

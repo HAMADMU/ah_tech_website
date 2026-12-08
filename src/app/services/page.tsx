@@ -33,7 +33,7 @@ export default function ServicesPage() {
             Websites built to <Accent>work as hard</Accent> as you do.
           </>
         }
-        description="Whether you need your first professional website, a corporate presence, a redesign or a faster version of the site you already have, every project is designed around one thing: growing your business."
+        description="Whether you need your first professional website, a corporate presence, a redesign or a faster version of the site you already have, we plan every project around the enquiries and sales your website should bring in."
       >
         <nav aria-label="Services on this page" className="flex flex-wrap gap-2">
           {services.map((s) => {
@@ -131,7 +131,7 @@ export default function ServicesPage() {
       <Process />
       <CTA
         title={<>Not sure which service you need?</>}
-        description="Tell us where your business is today and where you want it to be. We'll recommend the right approach, with honest advice, and we will talk costs through on a call."
+        description="Tell us where your business is today and where you want it to be. We recommend the right service for you and go through costs with you on a call."
       />
     </>
   );

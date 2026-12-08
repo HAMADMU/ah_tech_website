@@ -15,7 +15,7 @@ export function FAQ() {
     <section className="border-t border-line py-28 md:py-36" aria-labelledby="faq-heading">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading eyebrow="FAQ" title={<span id="faq-heading">Questions, answered.</span>} description="Anything else? Just ask. We reply within one working day." />
+          <SectionHeading title={<span id="faq-heading">Questions about cost, timing and updates</span>} description="Something else on your mind? Send us a message and we reply within one working day." />
         </div>
         <div className="lg:col-span-8">
           {faqs.map((f, i) => {
