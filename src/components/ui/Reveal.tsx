@@ -1,21 +1,14 @@
-"use client";
+import type { HTMLAttributes } from "react";
 
-import { motion, type HTMLMotionProps } from "framer-motion";
+type Props = HTMLAttributes<HTMLElement> & { delay?: number; y?: number; as?: "div" | "li" };
 
-type Props = HTMLMotionProps<"div"> & { delay?: number; y?: number; as?: "div" | "li" };
-
-/** Fades and lifts content into view once when scrolled into the viewport. */
-export function Reveal({ children, delay = 0, y = 24, as = "div", ...rest }: Props) {
-  const Comp = (as === "li" ? motion.li : motion.div) as typeof motion.div;
-  return (
-    <Comp
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
-      {...rest}
-    >
-      {children}
-    </Comp>
-  );
+/**
+ * Plain wrapper. Content used to fade in on scroll; the taste-skill review
+ * (2026-12-08) dropped scroll fades so every section reads at once.
+ * Props kept so existing call sites still compile.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Reveal({ children, delay, y, as = "div", ...rest }: Props) {
+  const Comp = as;
+  return <Comp {...rest}>{children}</Comp>;
 }

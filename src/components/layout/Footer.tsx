@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { Logo, LogoMark } from "@/components/ui/Logo";
 import { nav, site } from "@/lib/site";
 import { services } from "@/lib/data";
@@ -46,9 +46,6 @@ export function Footer() {
           <FooterCol title="Contact">
             <li className="flex items-center gap-2 text-sm text-muted">
               <Mail className="size-4 text-accent" aria-hidden /> {site.email}
-            </li>
-            <li className="flex items-center gap-2 text-sm text-muted">
-              <Phone className="size-4 text-accent" aria-hidden /> {site.phone}
             </li>
             <li className="flex items-center gap-2 text-sm text-muted">
               <MapPin className="size-4 text-accent" aria-hidden /> {site.location}

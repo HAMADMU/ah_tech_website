@@ -9,15 +9,15 @@ import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} is a founder-led web design and development studio started by two partners on a mission to give growing businesses a world-class online presence.`,
+  description: `${site.name} is a founder-led web design and development studio started by two partners to design and build clear, fast websites for growing UK businesses.`,
   alternates: { canonical: "/about" },
 };
 
 const values = [
-  { icon: Lightbulb, title: "Creativity with purpose", text: "Distinctive design that serves a goal. We never decorate for the sake of it." },
-  { icon: Ruler, title: "Obsessive attention to detail", text: "Spacing, typography, load times, edge cases. The small things are the big things." },
-  { icon: Eye, title: "Radical transparency", text: "Honest advice, realistic timelines and straight answers, even when it's not what you expected." },
-  { icon: Sprout, title: "Your growth, our success", text: "We measure our work by what it does for your business, not by how many awards it wins." },
+  { icon: Lightbulb, title: "Design that serves a goal", text: "Every section on a page is there to help a visitor understand you or get in touch." },
+  { icon: Ruler, title: "Check the small things", text: "Spacing, type, load times and odd screen sizes are all tested before a site goes live." },
+  { icon: Eye, title: "Straight answers", text: "Realistic timelines and clear advice, even when the answer is that you need less than you asked for." },
+  { icon: Sprout, title: "Judge the site by results", text: "We measure a site by the enquiries and sales it brings you." },
 ];
 
 export default function AboutPage() {
@@ -27,7 +27,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title={
           <>
-            Two founders. One mission: help businesses <Accent>grow online</Accent>.
+            Two Manchester founders building websites for <Accent>growing businesses</Accent>
           </>
         }
         description={`${site.name} was founded on a simple belief: every ambitious business deserves a website as good as the ones big brands pay fortunes for.`}
@@ -59,8 +59,8 @@ export default function AboutPage() {
             <Reveal>
               <p>
                 So we started {site.name}. An AI and data science mind combined with an engineering mind, working directly with
-                every client. No middlemen, no templates, no shortcuts. Just thoughtful strategy, beautiful design and rock-solid
-                code, delivered by the people who actually make it.
+                every client. We plan, design and code each site ourselves, so the people you talk to are the people who build
+                it.
               </p>
             </Reveal>
             <Reveal>
@@ -116,7 +116,7 @@ export default function AboutPage() {
             eyebrow="What we stand for"
             title={
               <span id="values-heading">
-                Principles we <Accent>won&apos;t</Accent> compromise on.
+                The four rules <Accent>we work by</Accent>
               </span>
             }
           />

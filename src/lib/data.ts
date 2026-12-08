@@ -21,7 +21,7 @@ export const services: Service[] = [
     title: "Business Websites",
     short: "A polished, credible home for your brand that brings in enquiries around the clock.",
     description:
-      "Your website is often the first conversation a customer has with you. We design and build fast, professional sites that explain what you do in seconds, earn trust instantly and make it effortless to get in touch.",
+      "Your website is often the first conversation a customer has with you. We design and build fast, professional sites that explain what you do in seconds, show why customers can trust you and make it easy to get in touch.",
     deliverables: [
       "Custom design, no templates",
       "Up to 8 tailored pages",
@@ -53,9 +53,9 @@ export const services: Service[] = [
   {
     id: "redesign",
     title: "Website Redesigns",
-    short: "Turn a dated, slow or underperforming site into a modern asset that actually performs.",
+    short: "Turn a dated, slow or underperforming site into a modern site that brings in enquiries.",
     description:
-      "If your current site feels out of date, loads slowly or simply isn't bringing in work, we'll audit what's holding it back, keep what's valuable (including your search rankings) and rebuild it to modern standards.",
+      "If your current site feels out of date, loads slowly or is not bringing in work, we'll audit what's holding it back, keep what's valuable (including your search rankings) and rebuild it to modern standards.",
     deliverables: [
       "Full UX, content & performance audit",
       "Fresh visual design",
@@ -119,35 +119,35 @@ export const processSteps = [
 
 export const reasons = [
   {
-    title: "Founder-led, always",
-    description: "You work directly with the two people designing and building your site. No account managers, no hand-offs, no lost details.",
+    title: "You speak to the people doing the work",
+    description: "The two founders design and build your site. There is no account manager passing messages between you and us.",
   },
   {
-    title: "Built to convert",
-    description: "Every layout decision starts with a business goal: more calls, more bookings, more enquiries. Pretty is the baseline, not the point.",
+    title: "Pages planned around enquiries",
+    description: "Each page starts from what you want visitors to do next: call, book or send a message.",
   },
   {
-    title: "Fast by default",
-    description: "Hand-coded on a modern stack and optimised for Core Web Vitals, so pages load instantly and search engines take notice.",
+    title: "Fast pages on every device",
+    description: "We hand-code each site and test its speed on phones and desktops before launch, which also helps search rankings.",
   },
   {
-    title: "Clear communication",
-    description: "Agreed milestones, regular updates and straight answers. You'll always know where your project stands.",
+    title: "Weekly updates you can follow",
+    description: "Agreed milestones, a private preview link and a short update each week, so you always know where things stand.",
   },
   {
-    title: "Yours to own",
-    description: "You own your domain, your content and your code. Simple editing means you're never dependent on us for small changes.",
+    title: "You own the site",
+    description: "Your domain, content and code belong to you. You can edit text and images yourself without calling us.",
   },
   {
-    title: "Here after launch",
-    description: "Websites aren't one-and-done. We offer care plans, updates and improvements so your site keeps performing as you grow.",
+    title: "Support after launch",
+    description: "Optional monthly care plans cover updates, backups and improvements as your business grows.",
   },
 ];
 
 export const faqs = [
   {
     q: "How much does a website cost?",
-    a: "Every project is different, so we talk through what you need on a free call first, then agree the cost with you before any work starts. No surprises.",
+    a: "Every project is different, so we talk through what you need on a free call first, then agree the cost with you in writing before any work starts.",
   },
   {
     q: "How long will it take?",

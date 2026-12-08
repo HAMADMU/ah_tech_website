@@ -12,17 +12,16 @@ export function ServicesOverview() {
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow="What we do"
             title={
               <span id="services-heading">
-                Everything you need to <Accent>stand out</Accent> online.
+                Our four <Accent>website services</Accent>
               </span>
             }
-            description="From a first business website to a full corporate site or a redesign, we handle strategy, design, development and launch, so you can focus on running your business."
+            description="A new site, a bigger corporate site, a redesign of the one you have, or faster pages and better search results. We plan, design, build and launch it."
           />
           <Reveal delay={0.1} className="shrink-0">
             <ButtonLink href="/services" variant="secondary">
-              Explore all services
+              See all services
             </ButtonLink>
           </Reveal>
         </div>
@@ -39,7 +38,7 @@ export function ServicesOverview() {
               >
                 <Link
                   href={`/services#${s.id}`}
-                  className="group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-bg-2 md:p-10"
+                  className="group relative flex h-full flex-col p-8 transition-[background-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-surface md:p-10"
                 >
                   <span
                     aria-hidden
@@ -49,12 +48,11 @@ export function ServicesOverview() {
                     <span className="icon-tile size-16">
                       <Icon className="size-8" strokeWidth={1.75} aria-hidden />
                     </span>
-                    <span className="font-mono text-xs text-subtle">0{i + 1}</span>
                   </div>
                   <h3 className="mt-8 text-2xl font-bold tracking-[-0.03em] md:text-[26px]">{s.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{s.short}</p>
                   <div className="mt-auto flex items-center justify-between pt-8">
-                    <p className="text-sm font-medium text-subtle">{s.timeline}</p>
+                    <p className="text-sm font-medium text-subtle">Typical timeline: {s.timeline}</p>
                     <span className="flex size-10 items-center justify-center rounded-full border border-line-strong text-heading transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-indigo group-hover:bg-indigo group-hover:text-on-indigo">
                       <ArrowUpRight className="size-[18px]" strokeWidth={2.25} aria-hidden />
                     </span>

@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
@@ -26,8 +26,8 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
 export function SectionHeading({ eyebrow, title, description, align = "left", className, as: Tag = "h2" }: Props) {
   return (
     <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <Eyebrow className={align === "center" ? "justify-center" : undefined}>{eyebrow}</Eyebrow>
-      <Tag className="mt-6 text-h2 font-bold text-balance">{title}</Tag>
+      {eyebrow && <Eyebrow className={cn("mb-6", align === "center" && "justify-center")}>{eyebrow}</Eyebrow>}
+      <Tag className="text-h2 font-bold text-balance">{title}</Tag>
       {description && (
         <p className={cn("mt-6 text-lg leading-[1.7] text-muted text-pretty", align === "center" && "mx-auto max-w-2xl")}>{description}</p>
       )}

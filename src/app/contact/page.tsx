@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarCheck, Clock, FileCheck2, Mail, MapPin, MessagesSquare, Phone } from "lucide-react";
+import { CalendarCheck, Clock, FileCheck2, Mail, MapPin, MessagesSquare } from "lucide-react";
 
 const stepIcons = [MessagesSquare, CalendarCheck, FileCheck2];
 import { site } from "@/lib/site";
@@ -30,7 +30,7 @@ export default function ContactPage() {
             Let&apos;s talk about your <Accent>next website</Accent>.
           </>
         }
-        description="Tell us a little about your business and what you need. We'll come back with honest advice and ideas, then arrange a call to talk it through."
+        description="Tell us a little about your business and what you need. We reply within one working day with our first thoughts, then arrange a call to talk it through."
       />
 
       <section className="pb-24 md:pb-32" aria-label="Contact form and details">
@@ -41,7 +41,7 @@ export default function ContactPage() {
 
           <aside className="space-y-14 lg:order-1 lg:col-span-5">
             <div>
-              <h2 className="eyebrow font-mono">What happens next</h2>
+              <h2 className="eyebrow">What happens next</h2>
               <ol className="relative mt-8 space-y-8">
                 <span aria-hidden className="absolute top-2 bottom-2 left-[23px] w-[2px] bg-line" />
                 {steps.map((s, i) => {
@@ -66,7 +66,6 @@ export default function ContactPage() {
               <ul className="mt-6 divide-y divide-line border-y border-line">
                 {[
                   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-                  { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, "")}` },
                   { icon: MapPin, label: "Studio", value: site.location },
                   { icon: Clock, label: "Hours", value: "Mon–Fri, 9am–6pm" },
                 ].map(({ icon: Icon, label, value, href }) => {
