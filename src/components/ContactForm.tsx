@@ -154,7 +154,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-indigo px-7 text-[15px] font-semibold text-on-indigo transition-all hover:-translate-y-0.5 hover:bg-indigo-strong disabled:opacity-70 sm:w-auto"
+                className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-indigo px-7 text-[15px] font-semibold text-on-indigo transition-[background-color,transform,translate,scale,rotate,opacity] duration-150 ease-out-ui hover:-translate-y-0.5 hover:bg-indigo-strong active:scale-[0.97] disabled:opacity-70 sm:w-auto"
               >
                 {status === "submitting" ? (
                   <>
@@ -163,7 +163,7 @@ export function ContactForm() {
                 ) : (
                   <>
                     Send enquiry
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                    <ArrowUpRight className="size-4 transition-transform duration-200 ease-out-ui group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </>
                 )}
               </button>

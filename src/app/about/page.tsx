@@ -81,7 +81,7 @@ export default function AboutPage() {
               <Reveal key={f.name} delay={i * 0.1}>
                 <article className="group">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-ink">
-                    <div aria-hidden className="bg-dots absolute inset-0 opacity-80 [--dot:rgb(255_255_255/0.12)] transition-transform duration-1000 ease-out-expo group-hover:scale-110" />
+                    <div aria-hidden className="bg-dots absolute inset-0 opacity-80 [--dot:rgb(255_255_255/0.12)] transition-transform duration-500 ease-out-ui group-hover:scale-[1.03]" />
                     <div
                       aria-hidden
                       className="absolute inset-0"

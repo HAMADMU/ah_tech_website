@@ -21,7 +21,7 @@ export function Footer() {
             className="group mt-10 inline-flex items-center gap-3 font-display text-2xl font-bold tracking-tight text-heading transition-colors hover:text-accent sm:text-3xl"
           >
             {site.email}
-            <span className="flex size-10 items-center justify-center rounded-full bg-indigo text-on-indigo transition-transform duration-500 ease-out-expo group-hover:rotate-45">
+            <span className="flex size-10 items-center justify-center rounded-full bg-indigo text-on-indigo transition-transform duration-200 ease-out-ui group-hover:rotate-45">
               <ArrowUpRight className="size-5" strokeWidth={2.5} aria-hidden />
             </span>
           </a>
@@ -95,7 +95,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <li>
       <Link href={href} className="group inline-flex min-h-11 items-center gap-1.5 py-1 text-[15px] text-muted transition-colors hover:text-heading">
-        <span className="h-px w-0 bg-indigo transition-all duration-300 group-hover:w-3" aria-hidden />
+        <span className="h-px w-3 origin-left scale-x-0 bg-indigo transition-transform duration-200 ease-out-ui group-hover:scale-x-100" aria-hidden />
         {children}
       </Link>
     </li>

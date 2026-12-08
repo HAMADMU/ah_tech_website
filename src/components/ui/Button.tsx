@@ -7,7 +7,7 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform,border-color] duration-300 ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
+  "group/btn relative inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform,translate,scale,rotate,border-color] duration-150 ease-out-ui active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -37,7 +37,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", a
       {arrow && (
         <span
           className={cn(
-            "flex items-center justify-center rounded-full transition-transform duration-300 ease-out-expo group-hover/btn:rotate-45",
+            "flex items-center justify-center rounded-full transition-transform duration-200 ease-out-ui group-hover/btn:rotate-45",
             variant === "primary" ? "size-6 bg-on-indigo text-indigo" : "size-6 bg-ink text-on-indigo",
           )}
           aria-hidden
