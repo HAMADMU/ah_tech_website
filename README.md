@@ -92,43 +92,54 @@ optimisation. Every build is responsive (covered as an included feature and in t
   `src/app/about/page.tsx`.
 - **Phone number, email, location** in `site.ts`.
 
-## Connecting the contact form
+## Going live
+
+The site is set up for **Vercel** (free Hobby plan) with **Resend** (free plan, 3,000 emails a month) for the contact form.
+
+### 1. Hosting on Vercel
+
+1. Sign in at vercel.com with the GitHub account that owns this repo.
+2. **Add New → Project**, pick `ah_tech_website`, keep the detected Next.js settings, and add the
+   environment variables below before pressing **Deploy**.
+3. Every push to `main` redeploys automatically. Pull requests get their own preview link.
+
+### 2. Contact form email (Resend)
 
 The form (`src/components/ContactForm.tsx`) validates in the browser, then POSTs JSON to `/api/contact`.
-The API route re-validates on the server, rejects spam via a hidden honeypot field, and then:
+The API route re-validates on the server, drops bots via a hidden honeypot field, limits bursts
+(5 per visitor per 10 minutes), and emails the enquiry through Resend with reply-to set to the visitor.
 
-- **Without configuration**: logs the enquiry to the server console and returns success (handy in development).
-- **With Resend** (recommended, free tier available): sends you a formatted email with reply-to set to the visitor.
+| Variable | Needed | Value |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes, in production | API key from resend.com → API Keys (starts `re_`) |
+| `CONTACT_TO_EMAIL` | No | Inbox for enquiries. Defaults to `site.email` (albakriandhamad@gmail.com) |
+| `CONTACT_FROM_EMAIL` | No, until a domain is verified | e.g. `AH Tech Website <website@yourdomain.co.uk>`. Defaults to Resend's test sender |
+| `NEXT_PUBLIC_SITE_URL` | No | Public address, e.g. `https://www.yourdomain.co.uk`. On Vercel it defaults to the live address |
 
-### Option A: Resend (already wired up)
+**Before you own a domain:** create the Resend account with **albakriandhamad@gmail.com**. Resend's
+test sender (`onboarding@resend.dev`) only delivers to the email the account was created with, so
+enquiries reach that inbox with no domain needed.
 
-1. Create an account at resend.com and verify your sending domain.
-2. Create an API key.
-3. Add environment variables (locally in `.env.local`, and in your host's dashboard):
+**After buying a domain:** in Resend → Domains, add it and copy the DNS records it shows into your
+domain's DNS (Vercel → Domains if the domain is managed there). Once verified, set `CONTACT_FROM_EMAIL`
+to an address on that domain and redeploy. This also lets you send to any inbox.
 
-```bash
-RESEND_API_KEY=re_xxxxxxxx
-CONTACT_TO_EMAIL=albakriandhamad@gmail.com
-CONTACT_FROM_EMAIL="AH Tech Website <website@yourdomain.co.uk>"
-```
+If `RESEND_API_KEY` is missing in production the form shows an error with the email address instead of
+pretending it sent. Locally (`npm run dev`) it logs the enquiry to the terminal.
 
-That's it. No extra packages are needed, because the route calls Resend's REST API with `fetch`.
+To use another provider (Postmark, SendGrid, Slack webhook, a CRM), replace the `fetch("https://api.resend.com/emails", ...)`
+block in `src/app/api/contact/route.ts`.
 
-### Option B: Other providers
+### 3. Custom domain
 
-Replace the `fetch("https://api.resend.com/emails", ...)` block in `src/app/api/contact/route.ts` with your provider:
+1. Buy the domain (a `.co.uk` costs about £5 to £12 a year), either inside Vercel (Domains → Buy) or at a registrar.
+2. Vercel → your project → **Settings → Domains → Add**, enter `www.yourdomain.co.uk` and let it add the bare domain as a redirect.
+3. If bought elsewhere, copy the DNS records Vercel shows into the registrar's DNS settings
+   (usually an `A` record `76.76.21.21` for the bare domain and a `CNAME` `cname.vercel-dns.com` for `www`;
+   always use the exact values Vercel displays). HTTPS is set up automatically.
+4. Set `NEXT_PUBLIC_SITE_URL` to the new address and redeploy.
 
-- **Postmark / SendGrid / Mailgun**: same pattern, different endpoint and auth header.
-- **CRM (HubSpot, Pipedrive)**: POST the enquiry to their contacts/leads API.
-- **Slack**: POST a message to an incoming webhook URL for instant notifications.
-- **Formspree / Basin (no backend)**: change the form's `fetch` URL in `ContactForm.tsx` to your form endpoint.
-
-For extra protection on a busy site, add rate limiting (for example Upstash Ratelimit) or Cloudflare Turnstile.
-
-## Deployment
-
-Works out of the box on **Vercel** (import the repo, add env vars, deploy). It also runs on any Node host
-(`npm run build && npm start`), Netlify, or a Docker container.
+It also runs on any Node host (`npm run build && npm start`), Netlify, or a Docker container.
 
 ## Accessibility & performance notes
 

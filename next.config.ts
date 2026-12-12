@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
+// On Vercel, fall back to the project's live address (custom domain once added,
+// otherwise the free .vercel.app one) so SEO links work before NEXT_PUBLIC_SITE_URL is set.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "");
+
 const nextConfig: NextConfig = {
+  ...(siteUrl ? { env: { NEXT_PUBLIC_SITE_URL: siteUrl } } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {

@@ -5,11 +5,32 @@ import { site } from "@/lib/site";
 /**
  * Contact form endpoint.
  *
- * Out of the box this validates the enquiry and logs it on the server.
- * To receive enquiries by email, set RESEND_API_KEY, CONTACT_TO_EMAIL and
- * CONTACT_FROM_EMAIL (see README > "Connecting the contact form").
+ * Validates the enquiry, then emails it to the team through Resend.
+ * Needs RESEND_API_KEY in production (see README > "Going live").
+ * CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL are optional overrides.
  */
+
+// Light, best-effort spam guard: at most 5 enquiries per visitor every 10 minutes.
+// Memory is per server instance, so this slows bursts rather than blocking them outright.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const recent = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) recent.clear();
+  return hits.length > MAX_PER_WINDOW;
+}
+
 export async function POST(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: "Too many messages in a short time. Please try again later." }, { status: 429 });
+  }
+
   let data: Partial<ContactPayload>;
   try {
     data = await request.json();
@@ -35,7 +56,12 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    // No email provider configured yet: log so nothing is lost in development.
+    if (process.env.NODE_ENV === "production") {
+      // Never tell a real visitor "sent" when nothing was delivered.
+      console.error("[contact] RESEND_API_KEY is not set, so the enquiry could not be emailed:", enquiry);
+      return NextResponse.json({ error: "Our form isn't available right now." }, { status: 503 });
+    }
+    // Local development: log so you can see what would have been sent.
     console.info("[contact] New enquiry (email delivery not configured):", enquiry);
     return NextResponse.json({ ok: true });
   }
@@ -52,7 +78,7 @@ export async function POST(request: Request) {
         html: renderEmail(enquiry),
       }),
     });
-    if (!res.ok) throw new Error(`Resend responded ${res.status}`);
+    if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text().catch(() => "")}`);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[contact] Failed to send enquiry", err);
