@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {
+    // Two page frames (English and right-to-left Arabic) means no single root layout,
+    // so unknown addresses get their own bilingual 404 page (src/app/global-not-found.tsx).
+    globalNotFound: true,
     // Tree-shake icon and animation imports for smaller bundles.
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },

@@ -12,7 +12,7 @@ export function PageHeader({ eyebrow, title, description, children }: { eyebrow?
   const ref = useRef<HTMLElement>(null);
   return (
     <section ref={ref} className="relative isolate overflow-hidden pt-36 pb-16 md:pt-52 md:pb-24">
-      <div aria-hidden className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_80%_at_85%_10%,#000_20%,transparent_75%)]">
+      <div aria-hidden className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_80%_at_85%_10%,#000_20%,transparent_75%)] rtl:[mask-image:radial-gradient(ellipse_70%_80%_at_15%_10%,#000_20%,transparent_75%)]">
         <DotField trackRef={ref} spacing={32} />
       </div>
       <div className="container-x">

@@ -35,8 +35,9 @@ export const site = {
   ],
 } as const;
 
+/** Main menu. Labels come from the dictionary (nav.services and so on). */
 export const nav = [
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { key: "services", href: "/services" },
+  { key: "about", href: "/about" },
+  { key: "contact", href: "/contact" },
 ] as const;

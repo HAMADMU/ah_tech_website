@@ -1,185 +1,16 @@
 /**
- * Site content. Edit copy and FAQs here.
- * Components read from this file so content and layout stay separate.
+ * Shared ids and form values. The words on the site (services, FAQs, process and so on)
+ * live in src/lib/i18n/en.ts (English) and src/lib/i18n/ar.ts (Arabic).
  */
 
 export type ServiceId = "business" | "corporate" | "redesign" | "optimisation";
 
-export type Service = {
-  id: ServiceId;
-  title: string;
-  short: string;
-  description: string;
-  deliverables: string[];
-  idealFor: string;
-  timeline: string;
-};
+export const serviceIds: ServiceId[] = ["business", "corporate", "redesign", "optimisation"];
 
-export const services: Service[] = [
-  {
-    id: "business",
-    title: "Business Websites",
-    short: "A polished, credible home for your brand that brings in enquiries around the clock.",
-    description:
-      "Your website is often the first conversation a customer has with you. We design and build fast, professional sites that explain what you do in seconds, show why customers can trust you and make it easy to get in touch.",
-    deliverables: [
-      "Custom design, no templates",
-      "Up to 8 tailored pages",
-      "Copywriting guidance & structure",
-      "Easy-to-edit content",
-      "On-page SEO & analytics",
-      "Hosting & launch support",
-    ],
-    idealFor: "Service businesses, consultancies, trades, clinics and local brands.",
-    timeline: "3–5 weeks",
-  },
-  {
-    id: "corporate",
-    title: "Corporate Websites",
-    short: "Authoritative, multi-page sites for established firms that need to look the part.",
-    description:
-      "For companies where credibility is everything. We create structured, scalable corporate websites with clear navigation, strong brand presentation and a content system your team can manage, from leadership profiles to news and careers.",
-    deliverables: [
-      "Brand-aligned design system",
-      "Scalable page architecture",
-      "Team, news & careers sections",
-      "Multi-user content management",
-      "Accessibility to WCAG AA",
-      "Analytics & reporting setup",
-    ],
-    idealFor: "Professional services, financial and legal firms, B2B and growing companies.",
-    timeline: "5–8 weeks",
-  },
-  {
-    id: "redesign",
-    title: "Website Redesigns",
-    short: "Turn a dated, slow or underperforming site into a modern site that brings in enquiries.",
-    description:
-      "If your current site feels out of date, loads slowly or is not bringing in work, we'll audit what's holding it back, keep what's valuable (including your search rankings) and rebuild it to modern standards.",
-    deliverables: [
-      "Full UX, content & performance audit",
-      "Fresh visual design",
-      "Content migration",
-      "SEO-safe redirects",
-      "Speed & accessibility improvements",
-      "Before/after reporting",
-    ],
-    idealFor: "Established businesses whose website no longer reflects their quality.",
-    timeline: "4–6 weeks",
-  },
-  {
-    id: "optimisation",
-    title: "Website Optimisation",
-    short: "Make your existing site faster, easier to find and better at turning visitors into leads.",
-    description:
-      "Not every website needs rebuilding. We tune what you already have: page speed, Core Web Vitals, technical SEO, mobile experience and conversion paths, with clear before-and-after measurements.",
-    deliverables: [
-      "Speed & Core Web Vitals tuning",
-      "Technical SEO fixes",
-      "Mobile & responsive improvements",
-      "Conversion & UX review",
-      "Accessibility fixes",
-      "Monthly care plans available",
-    ],
-    idealFor: "Businesses with a decent site that's slow, hard to find or under-converting.",
-    timeline: "1–3 weeks",
-  },
-];
-
-export const processSteps = [
-  {
-    title: "Discover",
-    duration: "Week 1",
-    description:
-      "A free consultation to understand your business, customers and goals. We audit what exists, study competitors and agree a clear scope.",
-    points: ["Discovery call", "Goals & audience", "Scope & timeline"],
-  },
-  {
-    title: "Design",
-    duration: "Weeks 1–2",
-    description:
-      "We map the structure and messaging, then design every page in high fidelity. You see exactly how your site will look before a line of code is written.",
-    points: ["Sitemap & wireframes", "Visual design", "Two rounds of revisions"],
-  },
-  {
-    title: "Build",
-    duration: "Weeks 2–4",
-    description:
-      "We hand-code your site on a modern, fast stack. You get a private preview link to watch progress and give feedback in real time.",
-    points: ["Responsive development", "CMS & integrations", "Speed, SEO & accessibility"],
-  },
-  {
-    title: "Launch & grow",
-    duration: "Ongoing",
-    description:
-      "We test across devices, launch with zero downtime and train your team. After launch we're on hand for support, improvements and growth.",
-    points: ["QA & launch", "Training & handover", "Ongoing care plans"],
-  },
-];
-
-export const reasons = [
-  {
-    title: "You speak to the people doing the work",
-    description: "The two founders design and build your site. There is no account manager passing messages between you and us.",
-  },
-  {
-    title: "Pages planned around enquiries",
-    description: "Each page starts from what you want visitors to do next: call, book or send a message.",
-  },
-  {
-    title: "Fast pages on every device",
-    description: "We hand-code each site and test its speed on phones and desktops before launch, which also helps search rankings.",
-  },
-  {
-    title: "Weekly updates you can follow",
-    description: "Agreed milestones, a private preview link and a short update each week, so you always know where things stand.",
-  },
-  {
-    title: "You own the site",
-    description: "Your domain, content and code belong to you. You can edit text and images yourself without calling us.",
-  },
-  {
-    title: "Support after launch",
-    description: "Optional monthly care plans cover updates, backups and improvements as your business grows.",
-  },
-];
-
-export const faqs = [
-  {
-    q: "How much does a website cost?",
-    a: "Every project is different, so we talk through what you need on a free call first, then agree the cost with you in writing before any work starts.",
-  },
-  {
-    q: "How long will it take?",
-    a: "A typical business website takes 3–5 weeks and a corporate website 5–8 weeks, depending on scope and content.",
-  },
-  {
-    q: "Will my website work on phones and tablets?",
-    a: "Always. Every site we build is fully responsive and designed mobile-first, then tested on real phones, tablets and desktops before launch.",
-  },
-  {
-    q: "Will I be able to update the website myself?",
-    a: "Yes. We set up a simple content editor so you can update text, images, team members and blog posts without touching code, and we train you on it.",
-  },
-  {
-    q: "Do you help with hosting, domains and SEO?",
-    a: "We handle the technical setup end to end: hosting, domains, SSL, analytics and on-page SEO, so your site is fast, secure and discoverable from day one.",
-  },
-  {
-    q: "What happens after launch?",
-    a: "We offer optional monthly care plans covering updates, backups, monitoring and ongoing optimisation. Or we hand everything over to you. It's your choice.",
-  },
-];
-
-export const capabilities = [
-  "Business websites",
-  "Corporate websites",
-  "Website redesigns",
-  "Responsive design",
-  "Website optimisation",
-  "Technical SEO",
-];
-
+/**
+ * Project type values the contact form sends. They stay in English in both languages so the
+ * enquiry email always reads the same; the form shows translated labels in the same order.
+ */
 export const projectTypes = [
   "Business website",
   "Corporate website",
@@ -187,3 +18,11 @@ export const projectTypes = [
   "Website optimisation",
   "Not sure yet",
 ] as const;
+
+/** Maps a service id (used in /contact?type=... links) to its project type value. */
+export const projectTypeForService: Record<ServiceId, (typeof projectTypes)[number]> = {
+  business: "Business website",
+  corporate: "Corporate website",
+  redesign: "Website redesign",
+  optimisation: "Website optimisation",
+};

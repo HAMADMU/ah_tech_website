@@ -37,7 +37,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", a
       {arrow && (
         <span
           className={cn(
-            "flex items-center justify-center rounded-full transition-transform duration-200 ease-out-ui group-hover/btn:rotate-45",
+            "flex items-center justify-center rounded-full transition-transform duration-200 ease-out-ui group-hover/btn:rotate-45 rtl:-scale-x-100 rtl:group-hover/btn:-rotate-45",
             variant === "primary" ? "size-6 bg-on-indigo text-indigo" : "size-6 bg-ink text-on-indigo",
           )}
           aria-hidden

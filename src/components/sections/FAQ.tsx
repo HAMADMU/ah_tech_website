@@ -3,11 +3,12 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { faqs } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function FAQ() {
+export function FAQ({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).faq;
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
 
@@ -15,10 +16,10 @@ export function FAQ() {
     <section className="border-t border-line py-28 md:py-36" aria-labelledby="faq-heading">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading title={<span id="faq-heading">Questions about cost, timing and updates</span>} description="Something else on your mind? Send us a message and we reply within one working day." />
+          <SectionHeading title={<span id="faq-heading">{t.title}</span>} description={t.description} />
         </div>
         <div className="lg:col-span-8">
-          {faqs.map((f, i) => {
+          {t.items.map((f, i) => {
             const isOpen = open === i;
             const panelId = `${baseId}-panel-${i}`;
             const buttonId = `${baseId}-button-${i}`;
@@ -31,7 +32,7 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-6 py-7 text-left font-display text-xl font-semibold tracking-[-0.02em] text-heading transition-colors hover:text-accent sm:text-2xl"
+                    className="group flex w-full items-center justify-between gap-6 py-7 text-start font-display text-xl font-semibold tracking-[-0.02em] text-heading transition-colors hover:text-accent sm:text-2xl"
                   >
                     {f.q}
                     <span

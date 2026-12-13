@@ -54,6 +54,16 @@ src/
     cn.ts
 ```
 
+## English and Arabic
+
+The site has two languages. English stays at the usual addresses (`/`, `/services`, `/about`, `/contact`) and Arabic lives under `/ar` (`/ar`, `/ar/services`, ...), laid out right to left. The button in the header switches to the same page in the other language.
+
+- All the words on the site are in `src/lib/i18n/en.ts` (English) and `src/lib/i18n/ar.ts` (Arabic). Both files have the same shape, and the build fails if a line is missing from one of them.
+- Pages: `src/app/(en)/...` and `src/app/ar/...` are thin wrappers around the shared page layouts in `src/components/pages/`.
+- Arabic font: IBM Plex Sans Arabic. Latin words on Arabic pages (AH Tech, email, Google) keep Inter and Space Grotesk.
+- Contact form enquiries say which language the visitor used ("Site language" in the email), so you know to reply in Arabic.
+- Unknown addresses show a bilingual 404 page (`src/app/global-not-found.tsx`).
+
 ## Dark and light mode
 
 - The theme is set by `data-theme="light" | "dark"` on `<html>`. A tiny inline script in `layout.tsx` applies it before
