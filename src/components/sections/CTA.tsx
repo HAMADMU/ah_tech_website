@@ -23,6 +23,7 @@ export function CTA({ locale, title, description }: Props) {
                 <>
                   {c.titleStart}
                   <span className="text-indigo-soft">{c.titleAccent}</span>
+                  {c.titleEnd}
                 </>
               )}
             </h2>

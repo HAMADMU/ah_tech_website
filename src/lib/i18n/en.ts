@@ -27,7 +27,7 @@ export const en = {
       "corporate websites",
       "website redesign",
       "website optimisation",
-      "UK web design",
+      "Manchester web design",
     ],
     services: {
       title: "Services",
@@ -36,7 +36,7 @@ export const en = {
     about: {
       title: "About",
       description:
-        "AH Tech is a founder-led web design and development studio started by two partners to design and build clear, fast websites for growing UK businesses.",
+        "AH Tech is a founder-led web design and development studio started by two partners to design and build clear, fast websites for growing businesses.",
     },
     contact: {
       title: "Contact",
@@ -74,7 +74,7 @@ export const en = {
   },
 
   hero: {
-    title: "Websites for UK businesses that want more enquiries",
+    title: "Websites for businesses that want more enquiries",
     intro:
       "We are a two-person web design studio in Manchester. We design, build and improve business and corporate websites that explain what you do in a few seconds and make it easy for customers to get in touch.",
     secondary: "See our services",
@@ -210,6 +210,7 @@ export const en = {
   cta: {
     titleStart: "Book a free call about ",
     titleAccent: "your website",
+    titleEnd: "",
     description:
       "Tell us what your business does and what the site needs to do. We come back with a plan, then go through timing and cost with you on the call.",
     freeCall: "Free 30-minute discovery call",
