@@ -19,6 +19,7 @@ export const site = {
     {
       name: "Abdulrahim Albakri",
       initials: "AA",
+      photo: "/team/abdulrahim-albakri.jpg",
       role: "Co-founder · AI & Data Science student, Manchester Metropolitan University",
       bio: "Driven by technology and innovation, with a focus on creating thoughtful digital experiences that combine functionality, performance and modern design. Having developed a predictive modelling project using Python to analyse financial data, I bring an analytical mindset and a passion for development to building impactful digital solutions that help businesses grow.",
     },

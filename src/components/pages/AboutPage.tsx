@@ -56,26 +56,38 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <Reveal key={f.name} delay={i * 0.1}>
                 <article className="group">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-ink">
-                    <div aria-hidden className="bg-dots absolute inset-0 opacity-80 [--dot:rgb(255_255_255/0.12)] transition-transform duration-500 ease-out-ui group-hover:scale-[1.03]" />
-                    <div
-                      aria-hidden
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          i === 0
-                            ? "radial-gradient(circle at 25% 25%, rgba(79,70,229,0.22), transparent 55%)"
-                            : "radial-gradient(circle at 75% 25%, rgba(79,70,229,0.22), transparent 55%)",
-                      }}
-                    />
-                    {/* Monogram stays in Latin letters in both languages, like the logo. */}
-                    <span
-                      aria-hidden
-                      dir="ltr"
-                      className="absolute inset-0 flex items-center justify-center font-display text-[8rem] font-bold leading-none tracking-tight text-white md:text-[10rem]"
-                    >
-                      {site.founders[i].initials}
-                      <span className="text-indigo-soft">.</span>
-                    </span>
+                    {"photo" in site.founders[i] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={site.founders[i].photo}
+                        alt={f.name}
+                        loading="lazy"
+                        className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out-ui group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <>
+                        <div aria-hidden className="bg-dots absolute inset-0 opacity-80 [--dot:rgb(255_255_255/0.12)] transition-transform duration-500 ease-out-ui group-hover:scale-[1.03]" />
+                        <div
+                          aria-hidden
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              i === 0
+                                ? "radial-gradient(circle at 25% 25%, rgba(79,70,229,0.22), transparent 55%)"
+                                : "radial-gradient(circle at 75% 25%, rgba(79,70,229,0.22), transparent 55%)",
+                          }}
+                        />
+                        {/* Monogram stays in Latin letters in both languages, like the logo. */}
+                        <span
+                          aria-hidden
+                          dir="ltr"
+                          className="absolute inset-0 flex items-center justify-center font-display text-[8rem] font-bold leading-none tracking-tight text-white md:text-[10rem]"
+                        >
+                          {site.founders[i].initials}
+                          <span className="text-indigo-soft">.</span>
+                        </span>
+                      </>
+                    )}
                   </div>
                   <h3 className="mt-7 text-3xl font-bold tracking-[-0.03em]">{f.name}</h3>
                   <p className="mt-2 text-sm font-semibold text-accent">{f.role}</p>
