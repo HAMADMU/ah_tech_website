@@ -26,6 +26,7 @@ export const site = {
     {
       name: "Mugtaba Hamad",
       initials: "MH",
+      photo: "/team/mugtaba-hamad.jpg",
       role: "Co-founder · Electrical & Electronic Engineering graduate, University of Manchester",
       bio: "Built a machine learning model that predicts instability in power grids with high levels of renewable energy. I bring an engineer's approach to every website: breaking problems down, fixing issues at the root, and checking work carefully before it goes live. Beyond web projects, I'm driven by the goal of reaching net zero, and I want to use technology to help build a cleaner, more sustainable future.",
     },

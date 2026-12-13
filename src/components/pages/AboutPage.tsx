@@ -56,10 +56,10 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <Reveal key={f.name} delay={i * 0.1}>
                 <article className="group">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-ink">
-                    {"photo" in site.founders[i] ? (
+                    {(site.founders[i] as { photo?: string }).photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={site.founders[i].photo}
+                        src={(site.founders[i] as { photo?: string }).photo}
                         alt={f.name}
                         loading="lazy"
                         className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out-ui group-hover:scale-[1.03]"
