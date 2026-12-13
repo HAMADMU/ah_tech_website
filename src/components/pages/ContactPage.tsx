@@ -1,50 +1,46 @@
-import type { Metadata } from "next";
 import { CalendarCheck, Clock, FileCheck2, Mail, MapPin, MessagesSquare } from "lucide-react";
-
-const stepIcons = [MessagesSquare, CalendarCheck, FileCheck2];
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Accent } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Tell us about your project. Book a free consultation call about your new website or redesign.",
-  alternates: { canonical: "/contact" },
-};
+const stepIcons = [MessagesSquare, CalendarCheck, FileCheck2];
 
-const steps = [
-  { title: "We reply within one working day", text: "With a few questions and times for a call." },
-  { title: "Free 30-minute discovery call", text: "We learn about your goals and share initial ideas." },
-  { title: "Clear proposal", text: "Scope and timeline, with costs talked through on a call. No obligation." },
-];
-
-export default function ContactPage() {
+export function ContactPage({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const p = t.contactPage;
+  const details = [
+    { icon: Mail, label: p.email, value: site.email, href: `mailto:${site.email}` },
+    { icon: MapPin, label: p.studio, value: t.common.location },
+    { icon: Clock, label: p.hours, value: p.hoursValue },
+  ];
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
         title={
           <>
-            Let&apos;s talk about your <Accent>next website</Accent>.
+            {p.titleStart}
+            <Accent>{p.titleAccent}</Accent>
+            {p.titleEnd}
           </>
         }
-        description="Tell us a little about your business and what you need. We reply within one working day with our first thoughts, then arrange a call to talk it through."
+        description={p.description}
       />
 
-      <section className="pb-24 md:pb-32" aria-label="Contact form and details">
+      <section className="pb-24 md:pb-32" aria-label={p.sectionLabel}>
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:order-2 lg:col-span-7">
-            <ContactForm />
+            <ContactForm locale={locale} />
           </Reveal>
 
           <aside className="space-y-14 lg:order-1 lg:col-span-5">
             <div>
-              <h2 className="eyebrow">What happens next</h2>
+              <h2 className="eyebrow">{p.nextHeading}</h2>
               <ol className="relative mt-8 space-y-8">
-                <span aria-hidden className="absolute top-2 bottom-2 left-[23px] w-[2px] bg-line" />
-                {steps.map((s, i) => {
+                <span aria-hidden className="absolute start-[23px] top-2 bottom-2 w-[2px] bg-line" />
+                {p.steps.map((s, i) => {
                   const Icon = stepIcons[i];
                   return (
                     <li key={s.title} className="group relative flex gap-5">
@@ -62,13 +58,9 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h2 className="eyebrow">Prefer to reach out directly?</h2>
+              <h2 className="eyebrow">{p.directHeading}</h2>
               <ul className="mt-6 divide-y divide-line border-y border-line">
-                {[
-                  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-                  { icon: MapPin, label: "Studio", value: site.location },
-                  { icon: Clock, label: "Hours", value: "Mon–Fri, 9am–6pm" },
-                ].map(({ icon: Icon, label, value, href }) => {
+                {details.map(({ icon: Icon, label, value, href }) => {
                   const inner = (
                     <>
                       <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-tint text-accent">

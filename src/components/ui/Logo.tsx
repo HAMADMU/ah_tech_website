@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "./wordmarkPath";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 /**
  * AH Tech dot-grid mark, redrawn as vector from the supplied logo.
@@ -46,9 +46,14 @@ export function LogoWordmark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ locale, className }: { locale: Locale; className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-heading", className)} aria-label={`${site.name} home`}>
+    <Link
+      href={localePath(locale, "/")}
+      dir="ltr"
+      className={cn("group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-heading", className)}
+      aria-label={getDictionary(locale).common.homeLabel}
+    >
       <LogoMark className="size-9 transition-transform duration-300 ease-out-ui group-hover:rotate-90" />
       <LogoWordmark className="h-9" />
     </Link>

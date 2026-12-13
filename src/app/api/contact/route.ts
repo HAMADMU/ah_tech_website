@@ -52,6 +52,7 @@ export async function POST(request: Request) {
     business: data.business?.trim() || "Not provided",
     projectType: data.projectType!,
     message: data.message!.trim(),
+    language: data.language === "ar" ? "Arabic (reply in Arabic)" : "English",
   };
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -94,6 +95,7 @@ function renderEmail(e: Record<string, string>) {
     ["Email", e.email],
     ["Business", e.business],
     ["Project type", e.projectType],
+    ["Site language", e.language],
   ]
     .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#666">${k}</td><td style="padding:6px 0"><strong>${escape(v)}</strong></td></tr>`)
     .join("");
@@ -101,6 +103,6 @@ function renderEmail(e: Record<string, string>) {
     <h2 style="margin:0 0 16px">New website enquiry</h2>
     <table>${rows}</table>
     <h3 style="margin:24px 0 8px">Project details</h3>
-    <p style="white-space:pre-wrap;line-height:1.6">${escape(e.message)}</p>
+    <p dir="auto" style="white-space:pre-wrap;line-height:1.6">${escape(e.message)}</p>
   </div>`;
 }

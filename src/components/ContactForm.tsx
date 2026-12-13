@@ -3,24 +3,18 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CircleCheck, LoaderCircle, TriangleAlert } from "lucide-react";
-import { projectTypes } from "@/lib/data";
+import { projectTypeForService, projectTypes, type ServiceId } from "@/lib/data";
 import { validateContact, type ContactPayload, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 const initial: ContactPayload = { name: "", email: "", business: "", projectType: "", message: "", website: "" };
 
-/** Maps service names used in ?type= links to project type options. */
-const typeFromService: Record<string, string> = {
-  "Business Websites": "Business website",
-  "Corporate Websites": "Corporate website",
-  "Website Redesigns": "Website redesign",
-  "Website Optimisation": "Website optimisation",
-};
-
-export function ContactForm() {
+export function ContactForm({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).form;
   const [values, setValues] = useState<ContactPayload>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -29,8 +23,8 @@ export function ContactForm() {
 
   // Pre-select project type when arriving from a service page (/contact?type=...).
   useEffect(() => {
-    const type = new URLSearchParams(window.location.search).get("type");
-    if (type && typeFromService[type]) setValues((v) => ({ ...v, projectType: typeFromService[type] }));
+    const type = new URLSearchParams(window.location.search).get("type") as ServiceId | null;
+    if (type && projectTypeForService[type]) setValues((v) => ({ ...v, projectType: projectTypeForService[type] }));
   }, []);
 
   const update = (field: keyof ContactPayload) => (e: { target: { value: string } }) => {
@@ -40,7 +34,7 @@ export function ContactForm() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const found = validateContact(values);
+    const found = validateContact(values, t.errors);
     setErrors(found);
     if (Object.keys(found).length) {
       const first = Object.keys(found)[0];
@@ -61,18 +55,21 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, language: locale }),
       });
-      const json = (await res.json().catch(() => ({}))) as { errors?: FieldErrors; error?: string };
+      const json = (await res.json().catch(() => ({}))) as { errors?: FieldErrors };
       if (!res.ok) {
-        if (json.errors) setErrors(json.errors);
-        throw new Error(json.error ?? "Something went wrong.");
+        // The server answers in English; show the visitor the same problem in their language.
+        if (json.errors) setErrors(validateContact(values, t.errors));
+        throw new Error(
+          res.status === 429 ? t.errors.tooMany : res.status === 503 ? t.errors.unavailable : res.status === 422 ? t.errors.checkFields : t.errors.couldNotSend,
+        );
       }
       setStatus("success");
       setValues(initial);
     } catch (err) {
       setStatus("error");
-      setServerError(err instanceof Error ? err.message : "Something went wrong.");
+      setServerError(err instanceof Error && err.message ? err.message : t.errors.generic);
     }
   }
 
@@ -91,12 +88,12 @@ export function ContactForm() {
             <span className="flex size-20 items-center justify-center rounded-full bg-indigo shadow-[0_0_0_8px_var(--glow)]">
               <CircleCheck className="size-10 text-on-indigo" strokeWidth={2} aria-hidden />
             </span>
-            <h2 className="mt-8 text-4xl font-bold tracking-[-0.04em]">Thank you, message received.</h2>
+            <h2 className="mt-8 text-4xl font-bold tracking-[-0.04em]">{t.successTitle}</h2>
             <p className="mt-3 max-w-sm leading-relaxed text-muted">
-              We&apos;ll review your project and get back to you {site.responseTime}. Keep an eye on your inbox.
+              {t.successText}
             </p>
             <button type="button" onClick={() => setStatus("idle")} className="mt-8 text-sm text-muted underline-offset-4 hover:text-fg hover:underline">
-              Send another message
+              {t.sendAnother}
             </button>
           </motion.div>
         ) : (
@@ -111,30 +108,30 @@ export function ContactForm() {
             aria-describedby="form-note"
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="name" label="Your name" error={errors.name} required>
-                <input id="name" name="name" type="text" autoComplete="name" value={values.name} onChange={update("name")} className={inputCls(errors.name)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} required placeholder="Jane Smith" />
+              <Field id="name" label={t.name} error={errors.name} required>
+                <input id="name" name="name" type="text" autoComplete="name" value={values.name} onChange={update("name")} className={inputCls(errors.name)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} required placeholder={t.namePlaceholder} />
               </Field>
-              <Field id="email" label="Email address" error={errors.email} required>
-                <input id="email" name="email" type="email" autoComplete="email" inputMode="email" value={values.email} onChange={update("email")} className={inputCls(errors.email)} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} required placeholder="jane@company.co.uk" />
+              <Field id="email" label={t.email} error={errors.email} required>
+                <input id="email" name="email" type="email" autoComplete="email" inputMode="email" value={values.email} onChange={update("email")} className={inputCls(errors.email)} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} required placeholder={t.emailPlaceholder} dir="ltr" />
               </Field>
-              <Field id="business" label="Business name" error={errors.business} className="sm:col-span-2">
-                <input id="business" name="business" type="text" autoComplete="organization" value={values.business} onChange={update("business")} className={inputCls(errors.business)} aria-invalid={!!errors.business} placeholder="Company Ltd (optional)" />
+              <Field id="business" label={t.business} error={errors.business} className="sm:col-span-2">
+                <input id="business" name="business" type="text" autoComplete="organization" value={values.business} onChange={update("business")} className={inputCls(errors.business)} aria-invalid={!!errors.business} placeholder={t.businessPlaceholder} />
               </Field>
-              <Field id="projectType" label="Type of project" error={errors.projectType} required className="sm:col-span-2">
-                <select id="projectType" name="projectType" value={values.projectType} onChange={update("projectType")} className={cn(inputCls(errors.projectType), "appearance-none bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E\")] bg-[position:right_1rem_center] bg-no-repeat pr-10", !values.projectType && "text-subtle")} aria-invalid={!!errors.projectType} aria-describedby={errors.projectType ? "projectType-error" : undefined} required>
-                  <option value="" disabled>Select a project type</option>
-                  {projectTypes.map((t) => (
-                    <option key={t} value={t}>{t}</option>
+              <Field id="projectType" label={t.projectType} error={errors.projectType} required className="sm:col-span-2">
+                <select id="projectType" name="projectType" value={values.projectType} onChange={update("projectType")} className={cn(inputCls(errors.projectType), "appearance-none bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E\")] bg-[position:right_1rem_center] bg-no-repeat pe-10 rtl:bg-[position:left_1rem_center]", !values.projectType && "text-subtle")} aria-invalid={!!errors.projectType} aria-describedby={errors.projectType ? "projectType-error" : undefined} required>
+                  <option value="" disabled>{t.projectTypePlaceholder}</option>
+                  {projectTypes.map((value, i) => (
+                    <option key={value} value={value}>{t.projectTypes[i]}</option>
                   ))}
                 </select>
               </Field>
-              <Field id="message" label="Tell us about your project" error={errors.message} required className="sm:col-span-2">
-                <textarea id="message" name="message" rows={6} value={values.message} onChange={update("message")} className={cn(inputCls(errors.message), "h-auto resize-y py-3.5")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} required placeholder="What does your business do, what do you need, and is there a deadline?" />
+              <Field id="message" label={t.message} error={errors.message} required className="sm:col-span-2">
+                <textarea id="message" name="message" rows={6} value={values.message} onChange={update("message")} className={cn(inputCls(errors.message), "h-auto resize-y py-3.5")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} required placeholder={t.messagePlaceholder} />
               </Field>
 
               {/* Honeypot field, hidden from people and assistive tech */}
               <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                <label htmlFor="website">Website</label>
+                <label htmlFor="website">{t.honeypot}</label>
                 <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={update("website")} />
               </div>
             </div>
@@ -142,14 +139,16 @@ export function ContactForm() {
             {status === "error" && (
               <p role="alert" className="mt-6 flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm font-medium text-red-700 dark:text-red-200">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-                {serverError} You can also email us directly at{" "}
-                <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
+                <span>
+                  {serverError} {t.emailUsDirectly}{" "}
+                  <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
+                </span>
               </p>
             )}
 
             <div className="mt-8 flex flex-col-reverse items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
               <p id="form-note" className="text-xs leading-relaxed text-subtle">
-                We&apos;ll only use your details to reply to your enquiry.
+                {t.note}
               </p>
               <button
                 type="submit"
@@ -158,12 +157,12 @@ export function ContactForm() {
               >
                 {status === "submitting" ? (
                   <>
-                    <LoaderCircle className="size-4 animate-spin" aria-hidden /> Sending…
+                    <LoaderCircle className="size-4 animate-spin" aria-hidden /> {t.sending}
                   </>
                 ) : (
                   <>
-                    Send enquiry
-                    <ArrowUpRight className="size-4 transition-transform duration-200 ease-out-ui group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                    {t.send}
+                    <ArrowUpRight className="size-4 transition-transform duration-200 ease-out-ui group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden />
                   </>
                 )}
               </button>
@@ -188,7 +187,7 @@ function Field({ id, label, error, required, className, children }: { id: string
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-heading">
         {label}
         {required && (
-          <span className="ml-0.5 text-accent" aria-hidden>
+          <span className="ms-0.5 text-accent" aria-hidden>
             *
           </span>
         )}

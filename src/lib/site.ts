@@ -19,12 +19,14 @@ export const site = {
     {
       name: "Abdulrahim Albakri",
       initials: "AA",
+      photo: "/team/abdulrahim-albakri.jpg",
       role: "Co-founder · AI & Data Science student, Manchester Metropolitan University",
       bio: "Driven by technology and innovation, with a focus on creating thoughtful digital experiences that combine functionality, performance and modern design. Having developed a predictive modelling project using Python to analyse financial data, I bring an analytical mindset and a passion for development to building impactful digital solutions that help businesses grow.",
     },
     {
       name: "Mugtaba Hamad",
       initials: "MH",
+      photo: "/team/mugtaba-hamad.jpg",
       role: "Co-founder · Electrical & Electronic Engineering graduate, University of Manchester",
       bio: "Built a machine learning model that predicts instability in power grids with high levels of renewable energy. I bring an engineer's approach to every website: breaking problems down, fixing issues at the root, and checking work carefully before it goes live. Beyond web projects, I'm driven by the goal of reaching net zero, and I want to use technology to help build a cleaner, more sustainable future.",
     },
@@ -35,8 +37,9 @@ export const site = {
   ],
 } as const;
 
+/** Main menu. Labels come from the dictionary (nav.services and so on). */
 export const nav = [
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { key: "services", href: "/services" },
+  { key: "about", href: "/about" },
+  { key: "contact", href: "/contact" },
 ] as const;

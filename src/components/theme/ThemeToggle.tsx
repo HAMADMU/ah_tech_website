@@ -4,16 +4,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { cn } from "@/lib/cn";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ locale, className }: { locale: Locale; className?: string }) {
   const { theme, toggle } = useTheme();
+  const t = getDictionary(locale).theme;
   const isDark = theme === "dark";
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Light mode" : "Dark mode"}
+      aria-label={isDark ? t.toLight : t.toDark}
+      title={isDark ? t.light : t.dark}
       className={cn(
         "group relative inline-flex size-11 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-surface text-heading transition-[border-color,box-shadow,transform,translate,scale,rotate] duration-150 ease-out-ui hover:border-indigo active:scale-[0.95] hover:shadow-[0_0_0_4px_var(--glow)]",
         className,
